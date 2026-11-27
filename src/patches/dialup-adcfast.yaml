@@ -1,0 +1,24 @@
+# DialUp CFW: faster ADC polling (10.4 Hz -> 62.5 Hz)
+#
+# The UI loop accumulates time and polls the ADC once >= 100 ms:
+#
+#   c00c6a76  ADDK.S2  16,B0      ; acc += 16 (loop tick)
+#   c00c6a78  MVK.S1   100,A0     ; threshold
+#   c00c6a7a  CMPGT.L1X A0,B0     ; B0 >= 100 ?
+#   c00c6a88  CALLP     0xc00d7268 ; ADC poll (SPI1)
+#   c00c6aa4  ADDK.S2  -100,B4    ; acc -= 100
+#
+# The patch changes the subtraction from -100 to -16. The accumulator settles at 96:
+# every tick acc+16 >= 100 -> poll, then acc-16 = 96 -> again >= 100 -> poll.
+# Result: poll EVERY UI tick = 16 ms = 62.5 Hz (was 10.4 Hz, ~96 ms).
+#
+# Since MVK 100 and ADDK 16 stay untouched, the fetch packet structure and
+# compact instructions are unchanged -- only cst16 in the 32-bit ADDK.
+name: dialup-adcfast
+description: Poll the ADC every UI tick (62.5 Hz instead of 10.4 Hz)
+builds: [ms70cdr-2.10]
+write:
+  - model: ms70cdr-2.10
+    addr: 0xC00C6AA4
+    expect: "52ce7f02"
+    data: "52f87f02"

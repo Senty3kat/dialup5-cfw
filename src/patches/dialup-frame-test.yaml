@@ -1,0 +1,13 @@
+# Кастомный размер рамки оверлея: 120x36 (всё влезает).
+name: dialup-frame-test
+description: custom overlay frame size 120x36
+builds: [ms70cdr-2.10]
+write:
+  - model: ms70cdr-2.10
+    addr: 0xC00B5AF4
+    expect: "a83e0000"
+    data: "283c0000"
+  - model: ms70cdr-2.10
+    addr: 0xC00B5B00
+    expect: "aa130000"
+    data: "2a120000"

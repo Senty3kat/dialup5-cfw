@@ -1,0 +1,6 @@
+name: test-version
+description: Rename VERSION to DUv0.21
+replace:
+  - find: "VERSION\0"
+    with: "DUv0.21\0"
+    count: 2

@@ -1,0 +1,6 @@
+name: du-version
+description: Rename VERSION to DUv0.33
+replace:
+  - find: "VERSION\0"
+    with: "DUv0.33\0"
+    count: 2
