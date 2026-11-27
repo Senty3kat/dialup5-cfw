@@ -1,0 +1,9 @@
+# TEST: заменить bitmap иконки оверлея (B8 = 0xC00EBCF8) на сплошной блок.
+name: dialup-icon-test
+description: TEST replace overlay icon bitmap
+builds: [ms70cdr-2.10]
+write:
+  - model: ms70cdr-2.10
+    addr: 0xC00EBCF8
+    expect: "fc04f4e4c4840404040404040404040404040404040404040404043c20e03f20"
+    data: "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"

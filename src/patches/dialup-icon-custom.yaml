@@ -1,0 +1,9 @@
+# Кастомная иконка: heart, чёрный прямоугольник 32x16.
+name: dialup-icon-custom
+description: "Custom overlay icon: heart"
+builds: [ms70cdr-2.10]
+write:
+  - model: ms70cdr-2.10
+    addr: 0xC00EBCF8
+    expect: "fc04f4e4c4840404040404040404040404040404040404040404043c20e03f202f2f2f2f2f2e2c282020202020202020"
+    data: "ffffffffffffffffff9f0f0707070f1f0f0707070f9ffffffffffffffffffffffffffffffffffffffffffffefcf8f0e0f0f8fcfeffffffffffffffffffffffff"

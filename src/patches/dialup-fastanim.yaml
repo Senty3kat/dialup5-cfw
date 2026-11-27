@@ -1,0 +1,19 @@
+# DialUp CFW: smooth 8-step effect-switch animation (stock 2 steps).
+# Restored from 4.15/4.16: bytes 120b / 260f at 0xC00C4C70 / 0xC00C4C8A.
+name: dialup-fastanim
+description: Smooth effect-switch animation (2 -> 8 steps)
+builds: [ms70cdr-2.10]
+write:
+  - model: ms70cdr-2.10
+    addr: 0xC00C4C70
+    expect: "1243"
+    data: "120b"
+  - model: ms70cdr-2.10
+    addr: 0xC00C4C8A
+    expect: "2647"
+    data: "260f"
+  # Animation step delay: MVK 100,A4 -> MVK 10,A4 (ten times faster).
+  - model: ms70cdr-2.10
+    addr: 0xC00C4C20
+    expect: "28320002"
+    data: "28050002"

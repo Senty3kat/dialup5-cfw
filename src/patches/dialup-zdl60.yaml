@@ -1,0 +1,23 @@
+# DU 5.90: enlarged ZDL slot pool moved to the verified safe region.
+# Same 64 KiB slot size as dialup-poolsize, but bases start at 0xC0198000
+# instead of 0xC0200000. The upper regions 0xC0640000 and 0xC0700000 caused
+# large effects to crash on hardware even though the emulator passed. This
+# lower region has no SectionLoad overlap and uses a real 0x10000 stride.
+# Effect arenas stay at 0xC022D000 + 0xAC440*s and
+# the descriptor table 0xC00EE430 is intentionally left unchanged.
+name: dialup-zdl60
+description: Move the 64 KiB ZDL pool to 0xC0198000, six slots with 0x10000 stride
+builds: [ms70cdr-2.10]
+write:
+  # 1. Pool size cluster: 0x7800 -> 0x10000 (20 bytes, same as poolsize).
+  - model: ms70cdr-2.10
+    addr: 0xC00F0DFD
+    expect: "0078000000780000007800000078000000780000"
+    data: "0000010000000100000001000000010000000100"
+  # 2. All six slot bases start at C00F0E39 (unaligned by one byte).
+  # Stock: C0200000, C0207800, C020F000, C0216800, C021E000, C0225800.
+  # New:   C0198000, C01A8000, C01B8000, C01C8000, C01D8000, C01E8000.
+  - model: ms70cdr-2.10
+    addr: 0xC00F0E39
+    expect: "000020c0007820c000f020c0006821c000e021c0005822c0"
+    data: "008019c000801ac000801bc000801cc000801dc000801ec0"

@@ -1,0 +1,78 @@
+{
+  "_comment": "Папка со всеми модами. Отсюда берётся ОБЩИЙ список патчей dialup-*.yaml. Меняй путь или добавь patch в папку — окно перечитает список при запуске.",
+  "root": "C:\\zoom\\senty3kat",
+  "mods_dir": "C:\\zoom\\senty3kat\\cfw\\dialup\\patches",
+  "prefix": "dialup-",
+  "base": [
+    "dialup-version",
+    "dialup-logo",
+    "dialup-nodsplimit",
+    "dialup-oc408"
+  ],
+  "exclude": [
+    "dialup-oc360",
+    "dialup-oc384"
+  ],
+  "descriptions": {
+    "dialup-cat6": {
+      "label": "7 категорий эффектов (плитки)",
+      "hint": "SELECT CATEGORY с 7 плитками + EXIT. Без knob-close плитки не закрываются кнопками.",
+      "files": ["cfw\\dialup\\patches\\dialup-cat6.yaml", "cfw\\dialup\\asm\\cat6_70cdr.asm"],
+      "default": true
+    },
+    "dialup-fps": {
+      "label": "Частота UI 23 FPS",
+      "hint": "Перерисовка экрана ~23 Гц вместо 62.5.",
+      "files": ["cfw\\dialup\\patches\\dialup-fps.yaml", "cfw\\dialup\\asm\\fps_70cdr.asm"],
+      "default": true
+    },
+    "dialup-mastervol": {
+      "label": "Master volume",
+      "hint": "Слайдер громкости: долгое нажатие knob2, кручение knob3.",
+      "files": ["cfw\\dialup\\patches\\dialup-mastervol.yaml", "cfw\\dialup\\asm\\master_vol.asm"],
+      "default": true
+    },
+    "dialup-knob-close": {
+      "label": "Закрытие плиток кнопками",
+      "hint": "Нажатие knob1/2/3 закрывает меню категорий; футсвич — выбором.",
+      "files": ["cfw\\dialup\\patches\\dialup-knob-close.yaml"],
+      "default": true
+    },
+    "dialup-expr": {
+      "label": "Экспрешн-педаль (АЦП)",
+      "hint": "Опрос экспрешн-педали через SPI1/ADC.",
+      "files": ["cfw\\dialup\\patches\\dialup-expr.yaml", "cfw\\dialup\\asm\\expr_bridge.asm"],
+      "default": true
+    },
+    "dialup-adcfast": {
+      "label": "Быстрый опрос АЦП 62.5 Гц",
+      "hint": "Опрос АЦП каждый UI-тик вместо ~10.4 Гц.",
+      "files": ["cfw\\dialup\\patches\\dialup-adcfast.yaml"],
+      "default": true
+    },
+    "dialup-largezdl": {
+      "label": "Большой ZDL-пул",
+      "hint": "Увеличенный пул для ZDL.",
+      "files": ["cfw\\dialup\\patches\\dialup-largezdl.yaml"],
+      "default": false
+    },
+    "dialup-poolsize": {
+      "label": "Размер пула",
+      "hint": "Изменение размера пула.",
+      "files": ["cfw\\dialup\\patches\\dialup-poolsize.yaml"],
+      "default": false
+    },
+    "dialup-fastanim": {
+      "label": "Плавная анимация",
+      "hint": "Экспериментальный хук плавной анимации.",
+      "files": ["cfw\\dialup\\patches\\dialup-fastanim.yaml"],
+      "default": false
+    },
+    "dialup-knob1": {
+      "label": "Knob1 (старый хук)",
+      "hint": "Старый вариант хука knob1 — несовместим с knob-close.",
+      "files": ["cfw\\dialup\\patches\\dialup-knob1.yaml"],
+      "default": false
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Замена родного текста оверлея "Low Battery!" на кастомный.
+name: dialup-overlay-text
+description: "Custom overlay text: 'VOLUME' instead of 'Low Battery!'"
+builds: [ms70cdr-2.10]
+write:
+  - model: ms70cdr-2.10
+    addr: 0xC009DFB0
+    expect: "4c6f7720426174746572792100000000"
+    data: "564f4c554d4500000000000000000000"

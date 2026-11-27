@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.obj
+*.bak
+*.bak-*
+src/out/
+probe.txt
+call_log.txt
+midi.txt
+usb.txt
+ww.txt
+*.wav
+*.log
+firmware/ais/

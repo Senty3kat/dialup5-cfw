@@ -1,0 +1,12 @@
+# DialUp 4.0: no DSP Full. The OS sums the effects' declared costs (float at descriptor +0x28)
+# over the six slots in 0xC00BB4E0 and calls the patch full at 225.0 (MVK 0 / MVKH 0x4361 -> B4,
+# CMPLTSP at 0xC00BB530). The limit becomes 1.7e38: any chain loads; too much real load
+# crackles instead of being refused. Meant for the overclocked builds.
+name: dialup-nodsplimit
+description: No DSP Full limit (225.0 -> 1.7e38)
+builds: [ms70cdr-2.10]
+write:
+  - model: ms70cdr-2.10
+    addr: 0xC00BB52C
+    expect: "eab02102"
+    data: "6a803f02"
