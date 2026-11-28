@@ -13,9 +13,7 @@
 | `dialup-battfix` | Индикатор батареи | Фиксированное значение |
 | `dialup-zdl60` | Пул 64 КиБ, адреса `0xC0198000..0xC01EFFFF` | Таблицы размера и адресов |
 | `dialup-fastanim` | Быстрая анимация | Меньшая задержка шагов |
-| `dialup-arena-expand` | Автоматическое расширение `ctx[3]` для всех шести слотов | Одноразовый патч рабочей таблицы дескрипторов |
-
-`dialup-arena-expand`: эффект запрашивает обычный `ctx[3]`, а прошивка выделяет ему арену `0xF0800` — родные `0xAC440` плюс равная доля region 3 `0x443C0`. Это около 5.58 с моно-сэмплов на слот. Хук требует `dialup-zdl60`.
+| `dialup-arena-expand` | Эффект запрашивает обычный `ctx[3]` и получает расширенную арену | Одноразовый патч рабочей таблицы дескрипторов |
 
 ## English
 
@@ -32,6 +30,5 @@
 | `dialup-battfix` | Battery indicator | Fixed value |
 | `dialup-zdl60` | 64 KiB pool, addresses `0xC0198000..0xC01EFFFF` | Size and address tables |
 | `dialup-fastanim` | Fast animation | Shorter step delay |
-| `dialup-arena-expand` | Automatic `ctx[3]` expansion for all six slots | One-time patch of the working descriptor table |
+| `dialup-arena-expand` | An effect requests ordinary `ctx[3]` and receives an expanded arena | One-time patch of the working descriptor table |
 
-`dialup-arena-expand`: an effect requests the ordinary `ctx[3]`, while the firmware gives it a `0xF0800` arena — the native `0xAC440` plus an equal `0x443C0` region-3 share. That is about 5.58 s of mono sample memory per slot. The hook requires `dialup-zdl60`.

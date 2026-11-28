@@ -4,7 +4,7 @@
 
 Разгон даёт около 35% производительности. Применяются только хуки из `HOOKS.md`.
 
-Актуальная сборка включает `dialup-arena-expand`: эффект запрашивает обычный `ctx[3]`, а прошивка один раз патчит рабочую таблицу дескрипторов. Каждый слот получает `0xF0800` — родную арену `0xAC440` плюс `0x443C0` из region 3, около 5.58 с моно-сэмплов. Проверка в эмуляторе пройдена: `halted=0`, `underruns=0`, `overruns=0`, EDMA errors=0. Проверка на железе ожидается.
+Актуальная сборка включает `dialup-arena-expand`. Проверка в эмуляторе пройдена: `halted=0`, `underruns=0`, `overruns=0`, EDMA errors=0. Проверка на железе ожидается.
 
 SHA256 актуального установщика: `30C6509E3EAE7B3FFB3E445770F747C1060A798F0FA232022BAAA4EF6E73F33F`.
 
@@ -16,7 +16,7 @@ Version `5.90`. Zoom MS-60B, MS-50G and MS-70CDR are supported. Emulator verific
 
 Overclocking gives about 35% more performance. Only the hooks listed in `HOOKS.md` are used.
 
-The current build includes `dialup-arena-expand`: an effect requests the ordinary `ctx[3]`, and the firmware patches the working descriptor table once. Every slot receives `0xF0800` — the native `0xAC440` arena plus `0x443C0` from region 3, about 5.58 s of mono sample memory. Emulator verification passed: `halted=0`, `underruns=0`, `overruns=0`, EDMA errors=0. Hardware A/B is still pending.
+The current build includes `dialup-arena-expand`. Emulator verification passed: `halted=0`, `underruns=0`, `overruns=0`, EDMA errors=0. Hardware A/B is still pending.
 
 Current installer SHA256: `30C6509E3EAE7B3FFB3E445770F747C1060A798F0FA232022BAAA4EF6E73F33F`.
 

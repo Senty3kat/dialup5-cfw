@@ -21,9 +21,7 @@
 | `dialup-battfix` | индикатор батареи | фиксированное значение |
 | `dialup-zdl60` | пул 64 КиБ, `0xC0198000..0xC01EFFFF` | таблицы размера и адресов |
 | `dialup-fastanim` | быстрая анимация | меньшая задержка шагов |
-| `dialup-arena-expand` | автоматическое расширение `ctx[3]` для всех шести слотов | одноразовый патч рабочей таблицы дескрипторов |
-
-Принцип `dialup-arena-expand`: эффект по-прежнему запрашивает обычный `ctx[3]`, но прошивка после загрузки один раз заменяет рабочие дескрипторы. Каждый слот получает непрерывную арену `0xF0800`: родная арена слота `0xAC440` плюс равная доля region 3 `0x443C0`. Это около 5.58 с моно-сэмплов на слот. Хук требует `dialup-zdl60`, чтобы пул ZDL не пересекал region 3. Проверено в эмуляторе; проверка на железе ожидается.
+| `dialup-arena-expand` | эффект запрашивает обычный `ctx[3]` и получает расширенную арену | одноразовый патч рабочей таблицы дескрипторов |
 
 Полный список — [HOOKS.md](HOOKS.md). Текущее состояние проверок — [STATUS.md](STATUS.md).
 
@@ -46,10 +44,6 @@ $env:ZOOM_MS_MIDISTOMP = 'C:\zoom\ext\zoom-ms-midistomp'
 $env:ZOOM_MS_MODDING = 'C:\zoom\ext\zoom-ms-modding'
 python -I src\build_dialup4.py --no-bump --hooks=dialup-cat6,dialup-fps,dialup-expr,dialup-adcfast,dialup-battfix,dialup-zdl60,dialup-fastanim,dialup-arena-expand
 ```
-
-Исходник мода: `src/asm/arena_expand.asm`, генератор патча: `src/make_arena_expand.py`, готовый патч: `src/patches/dialup-arena-expand.yaml`.
-
-Файл `src\version.txt` задаёт версию; `--no-bump` сохраняет `5.90`.
 
 ### Проверка и откат
 
@@ -88,9 +82,7 @@ Version shown on the pedal: `DU5.90`.
 | `dialup-battfix` | battery indicator | fixed value |
 | `dialup-zdl60` | 64 KiB pool, `0xC0198000..0xC01EFFFF` | size and address tables |
 | `dialup-fastanim` | fast animation | shorter step delay |
-| `dialup-arena-expand` | automatic `ctx[3]` expansion for all six slots | one-time patch of the working descriptor table |
-
-How `dialup-arena-expand` works: an effect still requests the ordinary `ctx[3]`, but after boot the firmware replaces the working descriptors once. Every slot receives a contiguous `0xF0800` arena: the native `0xAC440` slot arena plus an equal `0x443C0` region-3 share. That is about 5.58 s of mono sample memory per slot. The hook requires `dialup-zdl60` so the ZDL pool does not overlap region 3. Verified in the emulator; hardware A/B is still pending.
+| `dialup-arena-expand` | an effect requests ordinary `ctx[3]` and receives an expanded arena | one-time patch of the working descriptor table |
 
 Full list: [HOOKS.md](HOOKS.md). Current test status: [STATUS.md](STATUS.md).
 
@@ -113,10 +105,6 @@ $env:ZOOM_MS_MIDISTOMP = 'C:\zoom\ext\zoom-ms-midistomp'
 $env:ZOOM_MS_MODDING = 'C:\zoom\ext\zoom-ms-modding'
 python -I src\build_dialup4.py --no-bump --hooks=dialup-cat6,dialup-fps,dialup-expr,dialup-adcfast,dialup-battfix,dialup-zdl60,dialup-fastanim,dialup-arena-expand
 ```
-
-Hook source: `src/asm/arena_expand.asm`, patch generator: `src/make_arena_expand.py`, generated patch: `src/patches/dialup-arena-expand.yaml`.
-
-`src\version.txt` defines the version; `--no-bump` keeps `5.90`.
 
 ### Verification and rollback
 
