@@ -68,6 +68,12 @@
       "files": ["cfw\\dialup\\patches\\dialup-fastanim.yaml"],
       "default": false
     },
+    "dialup-arena-expand": {
+      "label": "Авто-расширение ctx[3]",
+      "hint": "Эффект запрашивает обычный ctx[3], а прошивка выделяет 0xF0800 на слот: стоковая арена плюс равная часть region 3, около 5.58 с mono. Требует dialup-zdl60.",
+      "files": ["src\\patches\\dialup-arena-expand.yaml", "src\\asm\\arena_expand.asm", "src\\make_arena_expand.py"],
+      "default": false
+    },
     "dialup-knob1": {
       "label": "Knob1 (старый хук)",
       "hint": "Старый вариант хука knob1 — несовместим с knob-close.",

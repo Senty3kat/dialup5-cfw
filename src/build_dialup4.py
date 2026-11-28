@@ -505,7 +505,7 @@ builds: [{MODEL}]
     argv = ["build", str(UPDATER), "--build-id", MODEL, "--out", str(OUT_OC)]
     base_patches = ["dialup-version", "dialup-logo", "dialup-nodsplimit", f"dialup-oc{mhz}"]
     optional = ["dialup-volicon", "dialup-lowbatt-test", "dialup-batt-overlay", "dialup-overlay-text", "dialup-icon-test", "dialup-icon-custom", "dialup-iconsize-test", "dialup-frame-test", "dialup-cat6", "dialup-fps", "dialup-mastervol",
-                "dialup-knob-close", "dialup-expr", "dialup-adcfast", "dialup-battfix", "dialup-largezdl", "dialup-poolsize", "dialup-zdl60", "dialup-fastanim", "dialup-sysex"]
+                "dialup-knob-close", "dialup-expr", "dialup-adcfast", "dialup-battfix", "dialup-largezdl", "dialup-poolsize", "dialup-zdl60", "dialup-fastanim", "dialup-sysex", "du5-cacheprobe", "du5-zdlflush", "dialup-zdl-probe-r1", "dialup-zdl-probe-r2", "dialup-zdl-probe-r3", "dialup-poolfit", "dialup-zdl-mix6", "dialup4-poolsize", "dialup-zdl-mix6b", "dialup-zdl-asym", "dialup-slot6-limit", "dialup-arena-expand"]
     # --hooks=a,b,c: explicit list of OPTIONAL hooks from the GUI builder.
     # Base patches stay always. Without the flag everything is enabled (old behaviour).
     hooks_arg = next((a for a in sys.argv if a.startswith("--hooks=")), None)
