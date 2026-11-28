@@ -1,9 +1,10 @@
 # DU 5.90: enlarged ZDL slot pool moved above all effect arenas.
+# Hardware note: large effects must not be used in slot 6.
 # Same 64 KiB slot size as dialup-poolsize, but bases start at 0xC0700000
 # instead of 0xC0200000. Effect arenas stay at 0xC022D000 + 0xAC440*s and
 # the descriptor table 0xC00EE430 is intentionally left unchanged.
 name: dialup-zdl60
-description: Move the 64 KiB ZDL pool to 0xC0700000, six slots with 0x10000 stride
+description: Move the 64 KiB ZDL pool to 0xC0700000; large effects are not usable in slot 6
 builds: [ms70cdr-2.10]
 write:
   # 1. Pool size cluster: 0x7800 -> 0x10000 (20 bytes, same as poolsize).

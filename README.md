@@ -17,7 +17,7 @@
 | `dialup-expr` | АЦП батареи в `B14[115]` | хук задачи ОС |
 | `dialup-adcfast` | опрос АЦП 62,5 Гц | изменение счётчика цикла |
 | `dialup-battfix` | индикатор батареи | фиксированное значение |
-| `dialup-zdl60` | пул 64 КиБ, `0xC0700000..0xC075FFFF` | таблицы размера и адресов |
+| `dialup-zdl60` | пул 64 КиБ, `0xC0700000..0xC075FFFF`; большие эффекты нельзя использовать в 6-м слоте | таблицы размера и адресов |
 | `dialup-fastanim` | быстрая анимация | меньшая задержка шагов |
 
 Полный список — [HOOKS.md](HOOKS.md). Текущее состояние проверок — [STATUS.md](STATUS.md).
@@ -77,7 +77,7 @@ Version shown on the pedal: `DU5.90`.
 | `dialup-expr` | battery ADC in `B14[115]` | OS task hook |
 | `dialup-adcfast` | ADC polled at 62.5 Hz | loop counter change |
 | `dialup-battfix` | battery indicator | fixed value |
-| `dialup-zdl60` | 64 KiB pool, `0xC0700000..0xC075FFFF` | size and address tables |
+| `dialup-zdl60` | 64 KiB pool, `0xC0700000..0xC075FFFF`; large effects cannot be used in slot 6 | size and address tables |
 | `dialup-fastanim` | fast animation | shorter step delay |
 
 Full list: [HOOKS.md](HOOKS.md). Current test status: [STATUS.md](STATUS.md).
