@@ -11,7 +11,7 @@
 | `dialup-expr` | Значение АЦП батареи в `B14[115]` | Хук задачи ОС |
 | `dialup-adcfast` | Опрос АЦП 62,5 Гц | Изменение счётчика цикла |
 | `dialup-battfix` | Индикатор батареи | Фиксированное значение |
-| `dialup-zdl60` | Пул 64 КиБ, адреса `0xC0198000..0xC01EFFFF` | Таблицы размера и адресов |
+| `dialup-zdl60` | Пул 64 КиБ, адреса `0xC0700000..0xC075FFFF` | Таблицы размера и адресов |
 | `dialup-fastanim` | Быстрая анимация | Меньшая задержка шагов |
 
 ## English
@@ -27,5 +27,5 @@
 | `dialup-expr` | Battery ADC value in `B14[115]` | OS task hook |
 | `dialup-adcfast` | ADC polled at 62.5 Hz | Loop counter change |
 | `dialup-battfix` | Battery indicator | Fixed value |
-| `dialup-zdl60` | 64 KiB pool, addresses `0xC0198000..0xC01EFFFF` | Size and address tables |
+| `dialup-zdl60` | 64 KiB pool, addresses `0xC0700000..0xC075FFFF` | Size and address tables |
 | `dialup-fastanim` | Fast animation | Shorter step delay |
