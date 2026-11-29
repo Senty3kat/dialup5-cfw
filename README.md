@@ -23,7 +23,7 @@
 | `dialup-fastanim` | быстрая анимация | меньшая задержка шагов |
 | `dialup-arena-expand` | эффект запрашивает обычный `ctx[3]` и получает расширенную арену | одноразовый патч рабочей таблицы дескрипторов |
 
-Полный список — [HOOKS.md](HOOKS.md). Текущее состояние проверок — [STATUS.md](STATUS.md).
+Полный список — [HOOKS.md](HOOKS.md). Текущее состояние проверок — [STATUS.md](STATUS.md). Правила сборки ZDL для DU 5.90 — [ZDL-RULES-DU590.md](docs/ZDL-RULES-DU590.md).
 
 ### Файлы
 
@@ -84,7 +84,7 @@ Version shown on the pedal: `DU5.90`.
 | `dialup-fastanim` | fast animation | shorter step delay |
 | `dialup-arena-expand` | an effect requests ordinary `ctx[3]` and receives an expanded arena | one-time patch of the working descriptor table |
 
-Full list: [HOOKS.md](HOOKS.md). Current test status: [STATUS.md](STATUS.md).
+Full list: [HOOKS.md](HOOKS.md). Current test status: [STATUS.md](STATUS.md). ZDL build rules for DU 5.90: [ZDL-RULES-DU590.md](docs/ZDL-RULES-DU590.md).
 
 ### Files
 
