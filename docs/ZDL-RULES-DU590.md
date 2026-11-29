@@ -264,11 +264,16 @@ Forbidden:
 9. Verify on hardware: loading, bypass, all six slots, preset changes and reboot.
 10. New hooks and expanded arenas require a separate hardware A/B.
 
-## Sources
+## Источники / Sources
 
-Community rules were checked from public repositories:
+Правила сообщества проверены по публичным репозиториям, ветка `main`:
 
-- `themanro/ZoomMultistompZDL`: `README.md`, `build/ABI.md`, `build/linker.py`, `docs/SAFE-DSP-RULES.md`, `docs/LOADER-SAFETY.md`, `docs/EMULATOR-TESTING.md`;
-- `repeat98/ZoomMultistompZDL`: `docs/FXID-REGISTRY.md`.
+- [themanro/ZoomMultistompZDL — README.md](https://github.com/themanro/ZoomMultistompZDL/blob/main/README.md)
+- [themanro/ZoomMultistompZDL — build/ABI.md](https://github.com/themanro/ZoomMultistompZDL/blob/main/build/ABI.md)
+- [themanro/ZoomMultistompZDL — build/linker.py](https://github.com/themanro/ZoomMultistompZDL/blob/main/build/linker.py)
+- [themanro/ZoomMultistompZDL — docs/SAFE-DSP-RULES.md](https://github.com/themanro/ZoomMultistompZDL/blob/main/docs/SAFE-DSP-RULES.md)
+- [themanro/ZoomMultistompZDL — docs/LOADER-SAFETY.md](https://github.com/themanro/ZoomMultistompZDL/blob/main/docs/LOADER-SAFETY.md)
+- [themanro/ZoomMultistompZDL — docs/EMULATOR-TESTING.md](https://github.com/themanro/ZoomMultistompZDL/blob/main/docs/EMULATOR-TESTING.md)
+- [repeat98/ZoomMultistompZDL — docs/FXID-REGISTRY.md](https://github.com/repeat98/ZoomMultistompZDL/blob/main/docs/FXID-REGISTRY.md)
 
-DU 5.90 boundaries come from the local DialUp CFW hooks and verified emulator dumps.
+Community rules were checked from these public repositories on `main`. DU 5.90 boundaries come from the local DialUp CFW hooks and verified emulator dumps.
