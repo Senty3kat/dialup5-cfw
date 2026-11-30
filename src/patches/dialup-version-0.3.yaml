@@ -1,7 +1,0 @@
-# VERSION -> test v0.3
-name: test-version-0.3
-description: Rename VERSION to test v0.3
-replace:
-  - find: "VERSION\0"
-    with: "test v0.3\0"
-    count: 2

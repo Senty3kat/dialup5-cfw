@@ -1,7 +1,7 @@
 {
-  "_comment": "Папка со всеми модами. Отсюда берётся ОБЩИЙ список патчей dialup-*.yaml. Меняй путь или добавь patch в папку — окно перечитает список при запуске.",
-  "root": "C:\\zoom\\senty3kat",
-  "mods_dir": "C:\\zoom\\senty3kat\\cfw\\dialup\\patches",
+  "_comment": "Список хуков релизной сборки DU 5.90. Остальные патчи в репозиторий не включены.",
+  "root": "C:\\zoom\\dialup-cfw",
+  "mods_dir": "C:\\zoom\\dialup-cfw\\src\\patches",
   "prefix": "dialup-",
   "base": [
     "dialup-version",
@@ -9,76 +9,55 @@
     "dialup-nodsplimit",
     "dialup-oc408"
   ],
-  "exclude": [
-    "dialup-oc360",
-    "dialup-oc384"
-  ],
+  "exclude": [],
   "descriptions": {
     "dialup-cat6": {
-      "label": "7 категорий эффектов (плитки)",
-      "hint": "SELECT CATEGORY с 7 плитками + EXIT. Без knob-close плитки не закрываются кнопками.",
-      "files": ["cfw\\dialup\\patches\\dialup-cat6.yaml", "cfw\\dialup\\asm\\cat6_70cdr.asm"],
+      "label": "Категории в стиле MS-50G",
+      "hint": "Экран категорий с плитками и EXIT.",
+      "files": ["src\\patches\\dialup-cat6.yaml", "src\\asm\\cat6_70cdr.asm"],
       "default": true
     },
     "dialup-fps": {
-      "label": "Частота UI 23 FPS",
-      "hint": "Перерисовка экрана ~23 Гц вместо 62.5.",
-      "files": ["cfw\\dialup\\patches\\dialup-fps.yaml", "cfw\\dialup\\asm\\fps_70cdr.asm"],
-      "default": true
-    },
-    "dialup-mastervol": {
-      "label": "Master volume",
-      "hint": "Слайдер громкости: долгое нажатие knob2, кручение knob3.",
-      "files": ["cfw\\dialup\\patches\\dialup-mastervol.yaml", "cfw\\dialup\\asm\\master_vol.asm"],
-      "default": true
-    },
-    "dialup-knob-close": {
-      "label": "Закрытие плиток кнопками",
-      "hint": "Нажатие knob1/2/3 закрывает меню категорий; футсвич — выбором.",
-      "files": ["cfw\\dialup\\patches\\dialup-knob-close.yaml"],
+      "label": "Частота UI около 30 FPS",
+      "hint": "Перерисовка экрана около 30 кадров в секунду.",
+      "files": ["src\\patches\\dialup-fps.yaml", "src\\asm\\fps_70cdr.asm"],
       "default": true
     },
     "dialup-expr": {
       "label": "Экспрешн-педаль (АЦП)",
-      "hint": "Опрос экспрешн-педали через SPI1/ADC.",
-      "files": ["cfw\\dialup\\patches\\dialup-expr.yaml", "cfw\\dialup\\asm\\expr_bridge.asm"],
+      "hint": "Опрос дополнительного АЦП через SPI1.",
+      "files": ["src\\patches\\dialup-expr.yaml", "src\\asm\\expr_bridge.asm"],
       "default": true
     },
     "dialup-adcfast": {
-      "label": "Быстрый опрос АЦП 62.5 Гц",
-      "hint": "Опрос АЦП каждый UI-тик вместо ~10.4 Гц.",
-      "files": ["cfw\\dialup\\patches\\dialup-adcfast.yaml"],
+      "label": "Быстрый опрос АЦП 62,5 Гц",
+      "hint": "Опрос АЦП каждый UI-тик.",
+      "files": ["src\\patches\\dialup-adcfast.yaml"],
       "default": true
     },
-    "dialup-largezdl": {
-      "label": "Большой ZDL-пул",
-      "hint": "Увеличенный пул для ZDL.",
-      "files": ["cfw\\dialup\\patches\\dialup-largezdl.yaml"],
-      "default": false
+    "dialup-battfix": {
+      "label": "Индикатор батареи",
+      "hint": "Фиксированное значение индикатора.",
+      "files": ["src\\patches\\dialup-battfix.yaml"],
+      "default": true
     },
-    "dialup-poolsize": {
-      "label": "Размер пула",
-      "hint": "Изменение размера пула.",
-      "files": ["cfw\\dialup\\patches\\dialup-poolsize.yaml"],
-      "default": false
+    "dialup-zdl60": {
+      "label": "Пул ZDL 64 КиБ",
+      "hint": "Шесть слотов по 0x10000, адреса 0xC0198000..0xC01EFFFF.",
+      "files": ["src\\patches\\dialup-zdl60.yaml"],
+      "default": true
     },
     "dialup-fastanim": {
-      "label": "Плавная анимация",
-      "hint": "Экспериментальный хук плавной анимации.",
-      "files": ["cfw\\dialup\\patches\\dialup-fastanim.yaml"],
-      "default": false
+      "label": "Быстрая анимация",
+      "hint": "Меньшая задержка шагов анимации.",
+      "files": ["src\\patches\\dialup-fastanim.yaml"],
+      "default": true
     },
     "dialup-arena-expand": {
       "label": "Авто-расширение ctx[3]",
-      "hint": "Эффект запрашивает обычный ctx[3], а прошивка выделяет 0xF0800 на слот: стоковая арена плюс равная часть region 3, около 5.58 с mono. Требует dialup-zdl60.",
+      "hint": "Эффект запрашивает обычный ctx[3] и получает расширенную арену.",
       "files": ["src\\patches\\dialup-arena-expand.yaml", "src\\asm\\arena_expand.asm", "src\\make_arena_expand.py"],
-      "default": false
-    },
-    "dialup-knob1": {
-      "label": "Knob1 (старый хук)",
-      "hint": "Старый вариант хука knob1 — несовместим с knob-close.",
-      "files": ["cfw\\dialup\\patches\\dialup-knob1.yaml"],
-      "default": false
+      "default": true
     }
   }
 }

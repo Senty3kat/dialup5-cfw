@@ -1,9 +1,0 @@
-# TEST: заставить геттер батареи всегда возвращать 0 -> rodной оверлей Low Battery.
-name: dialup-lowbatt-test
-description: "TEST: battery getter returns 0 (force native Low Battery overlay)"
-builds: [ms70cdr-2.10]
-write:
-  - model: ms70cdr-2.10
-    addr: 0xC00DB214
-    expect: "1c720002"
-    data: "28000002"

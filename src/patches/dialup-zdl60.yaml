@@ -1,5 +1,5 @@
 # DU 5.90: enlarged ZDL slot pool moved to the verified safe region.
-# Same 64 KiB slot size as dialup-poolsize, but bases start at 0xC0198000
+# Same 64 KiB slot size as the basic pool patch, but bases start at 0xC0198000
 # instead of 0xC0200000. The upper regions 0xC0640000 and 0xC0700000 caused
 # large effects to crash on hardware even though the emulator passed. This
 # lower region has no SectionLoad overlap and uses a real 0x10000 stride.

@@ -1,7 +1,0 @@
-# Menu entry VERSION -> "TESTFW3" (menu list + version screen title). Data only.
-name: test-version-0.3
-description: Rename VERSION to TESTFW3
-replace:
-  - find: "VERSION\0"
-    with: "TESTFW3\0"
-    count: 2

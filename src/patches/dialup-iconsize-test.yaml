@@ -1,9 +1,0 @@
-# Размер чёрного прямоугольника: B6=32.
-name: dialup-iconsize-test
-description: icon rect width
-builds: [ms70cdr-2.10]
-write:
-  - model: ms70cdr-2.10
-    addr: 0xC00B5C44
-    expect: "2a0f0003"
-    data: "2a100003"
