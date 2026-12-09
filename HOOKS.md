@@ -2,12 +2,12 @@
 
 | Хук | Что делает | Как реализовано |
 |---|---|---|
-| `dialup-version` | Версия `DU5.90` | Патч строки версии |
+| `dialup-version` | Версия `DU5.92` | Патч строки версии |
 | `dialup-logo` | Новый логотип с надписью `DIAL-UP 5.9` | Графика в `BIN/133` |
 | `dialup-nodsplimit` | Снято ограничение `DSP Full` | Патч проверки стоимости |
 | `dialup-oc408` | Ядро 408 МГц, прирост около 35% | Патч частот и делителей |
 | `dialup-cat6` | Экран категорий в стиле прошивки MS-50G | Таблица и обработчик экрана |
-| `dialup-fps` | Перерисовка около 30 кадров в секунду | `FPS_TICKS=7` |
+| `dialup-smart-ui` | Динамическая частота UI и пропуск холостой перерисовки | Кэшируемый код `0xC00F4800`, переменные `0xC00F2A00` |
 | `dialup-expr` | Экспрессия: АЦП в `B14[115]`, индикатор батареи AC, опрос 62,5 Гц | Объединённый хук задачи ОС (бывшие `dialup-adcfast` + `dialup-battfix`) |
 | `dialup-zdl60` | Пул 64 КиБ, адреса `0xC0198000..0xC01EFFFF` | Таблицы размера и адресов |
 | `dialup-fastanim` | Быстрая анимация | Меньшая задержка шагов |
@@ -17,12 +17,12 @@
 
 | Hook | What it does | How it is implemented |
 |---|---|---|
-| `dialup-version` | Version `DU5.90` | Version-string patch |
+| `dialup-version` | Version `DU5.92` | Version-string patch |
 | `dialup-logo` | New logo with `DIAL-UP 5.9` | Graphics in `BIN/133` |
 | `dialup-nodsplimit` | Removes the `DSP Full` limit | Cost-check patch |
 | `dialup-oc408` | Core 408 MHz, about 35% faster | Frequency and divider patch |
 | `dialup-cat6` | Category screen in MS-50G firmware style | Tile table and screen handler |
-| `dialup-fps` | Redraw at about 30 frames per second | `FPS_TICKS=7` |
+| `dialup-smart-ui` | Dynamic UI FPS and idle redraw skip | Cached code at `0xC00F4800`, variables at `0xC00F2A00` |
 | `dialup-expr` | Expression: ADC in `B14[115]`, AC battery indicator, 62.5 Hz polling | Combined OS task hook (former `dialup-adcfast` + `dialup-battfix`) |
 | `dialup-zdl60` | 64 KiB pool, addresses `0xC0198000..0xC01EFFFF` | Size and address tables |
 | `dialup-fastanim` | Fast animation | Shorter step delay |
