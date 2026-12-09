@@ -14,6 +14,22 @@ STATUS_FRAME    .set    0xC00F3700
 
 CLOCK_GETTICKS  .set    0xC00DEE20
 USB_SEND        .set    0xC00DF3E0
+HOOK_SITE       .set    0xC00AB6E0
+ORIG_CALLP      .set    0x1066E812
+L1DWBINV        .set    0x01845044
+L2WBINV         .set    0x01845004
+L1PINV          .set    0x01845028
+
+FLUSH   .macro  reg
+        STW     .D1T1   A2,*A0
+        NOP     4
+flush_loop?:
+        LDW     .D1T1   *A0,A2
+        NOP     4
+        AND     .L1     A2,1,A2
+   [A2]  B       .S1     flush_loop?
+        NOP     5
+        .endm
 
         .sect   ".text"
         .global arena_expand
@@ -61,6 +77,25 @@ patch_loop:
         SUB     .L1     A2,1,A2
     [A2] B      .S1     patch_loop
         NOP     5
+
+        ; ---- one-time cache maintenance + self-unhook ----
+        MVKL    .S1     L1DWBINV,A0
+        MVKH    .S1     L1DWBINV,A0
+        MVK     .S1     1,A2
+        FLUSH   A2
+        MVKL    .S1     L2WBINV,A0
+        MVKH    .S1     L2WBINV,A0
+        MVK     .S1     1,A2
+        FLUSH   A2
+        MVKL    .S1     HOOK_SITE,A0
+        MVKH    .S1     HOOK_SITE,A0
+        MVKL    .S1     ORIG_CALLP,A2
+        MVKH    .S1     ORIG_CALLP,A2
+        STW     .D1T1   A2,*A0
+        MVKL    .S1     L1PINV,A0
+        MVKH    .S1     L1PINV,A0
+        MVK     .S1     1,A2
+        FLUSH   A2
 
 no_patch:
         ; ---- send every 500 ms ----

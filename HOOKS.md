@@ -6,12 +6,13 @@
 | `dialup-logo` | Новый логотип с надписью `DIAL-UP 5.9` | Графика в `BIN/133` |
 | `dialup-nodsplimit` | Снято ограничение `DSP Full` | Патч проверки стоимости |
 | `dialup-oc408` | Ядро 408 МГц, прирост около 35% | Патч частот и делителей |
+| `dialup-sdram-timing` | CL2, tRFC7, tRAS6, tRC10, tRCD2, tRP2, tWR1, tRRD1, T_RAS_MAX10 | Значения в `oc_boot.asm` до входа в ОС |
 | `dialup-cat6` | Экран категорий в стиле прошивки MS-50G | Таблица и обработчик экрана |
-| `dialup-smart-ui` | Динамическая частота UI и пропуск холостой перерисовки | Кэшируемый код `0xC00F4800`, переменные `0xC00F2A00` |
+| `dialup-smart-ui` | Динамическая частота UI и пропуск холостой перерисовки | Код `0xC00F4800`; `LASTTS` в кэше, статус в C10 |
 | `dialup-expr` | Экспрессия: АЦП в `B14[115]`, индикатор батареи AC, опрос 62,5 Гц | Объединённый хук задачи ОС (бывшие `dialup-adcfast` + `dialup-battfix`) |
 | `dialup-zdl60` | Пул 64 КиБ, адреса `0xC0198000..0xC01EFFFF` | Таблицы размера и адресов |
 | `dialup-fastanim` | Быстрая анимация | Меньшая задержка шагов |
-| `dialup-arena-expand` | Эффект запрашивает обычный `ctx[3]` и получает расширенную арену | Одноразовый патч рабочей таблицы дескрипторов |
+| `dialup-arena-expand` | Эффект запрашивает обычный `ctx[3]` и получает расширенную арену | Одноразовый патч таблицы и возврат исходного `CALLP` |
 
 ## English
 
@@ -21,10 +22,11 @@
 | `dialup-logo` | New logo with `DIAL-UP 5.9` | Graphics in `BIN/133` |
 | `dialup-nodsplimit` | Removes the `DSP Full` limit | Cost-check patch |
 | `dialup-oc408` | Core 408 MHz, about 35% faster | Frequency and divider patch |
+| `dialup-sdram-timing` | CL2, tRFC7, tRAS6, tRC10, tRCD2, tRP2, tWR1, tRRD1, T_RAS_MAX10 | Values in `oc_boot.asm` before OS entry |
 | `dialup-cat6` | Category screen in MS-50G firmware style | Tile table and screen handler |
-| `dialup-smart-ui` | Dynamic UI FPS and idle redraw skip | Cached code at `0xC00F4800`, variables at `0xC00F2A00` |
+| `dialup-smart-ui` | Dynamic UI FPS and idle redraw skip | Code at `0xC00F4800`; `LASTTS` cached, status in C10 |
 | `dialup-expr` | Expression: ADC in `B14[115]`, AC battery indicator, 62.5 Hz polling | Combined OS task hook (former `dialup-adcfast` + `dialup-battfix`) |
 | `dialup-zdl60` | 64 KiB pool, addresses `0xC0198000..0xC01EFFFF` | Size and address tables |
 | `dialup-fastanim` | Fast animation | Shorter step delay |
-| `dialup-arena-expand` | An effect requests ordinary `ctx[3]` and receives an expanded arena | One-time patch of the working descriptor table |
+| `dialup-arena-expand` | An effect requests ordinary `ctx[3]` and receives an expanded arena | One-time table patch and original `CALLP` restore |
 

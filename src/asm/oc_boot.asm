@@ -25,6 +25,9 @@ PLLDIV5 .set    0x01C11164
 KICK0R  .set    0x01C14038
 KICK1R  .set    0x01C1403C
 CFGCHIP3 .set   0x01C14188
+SDCFG   .set    0xB0000008
+SDTIM1  .set    0xB0000010
+SDTIM2  .set    0xB0000014
 SDRCR   .set    0xB000000C
 
 ADDR    .macro  reg, addr
@@ -112,6 +115,27 @@ gowait2:
         WAIT    12000                           ; lock: ~3 ms on the crystal, PLL wants ~0.1 ms
         SET     .S1     A5, 0, 0, A5            ; PLLEN = 1: core and SDRAM on the new clocks
         STW     .D1T1   A5, *A4
+
+        ; Optional SDRAM timing override. It runs from Shared RAM after PLL lock and
+        ; before the OS entry, so the Zoom bootloader (BIN/136) stays untouched and
+        ; a stock updater can always restore the original firmware. The lower two
+        ; bytes of SDCFG trigger one SDRAM initialization; SDRAM data is retained.
+        .if     OC_TIMINGS
+        ADDR    A4, SDCFG
+        ADDR    A5, OC_SDCFG_UNLOCK
+        STW     .D1T1   A5, *A4                 ; TIMUNLOCK = 1, desired CL
+        WAIT    10000
+        ADDR    A4, SDTIM1
+        ADDR    A5, OC_SDTIM1
+        STW     .D1T1   A5, *A4
+        ADDR    A4, SDTIM2
+        ADDR    A5, OC_SDTIM2
+        STW     .D1T1   A5, *A4
+        ADDR    A4, SDCFG
+        ADDR    A5, OC_SDCFG
+        STW     .D1T1   A5, *A4                 ; TIMUNLOCK = 0, final configuration
+        WAIT    2000
+        .endif
 
         ADDR    A4, SDRCR                       ; 4. refresh 15.6 us at the new SDRAM clock
         LDW     .D1T1   *A4, A5

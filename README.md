@@ -14,12 +14,13 @@
 | `dialup-logo` | логотип `DIAL-UP 5.9` | графика в `BIN/133` |
 | `dialup-nodsplimit` | снят лимит `DSP Full` | патч проверки стоимости |
 | `dialup-oc408` | ядро 408 МГц, около +35% | патч частот и делителей |
+| `dialup-sdram-timing` | CL2, tRFC7, tRAS6, tRC10, tRCD2, tRP2, tWR1, tRRD1, tRAS_MAX10 | значения в `oc_boot.asm`, применяются до входа в ОС |
 | `dialup-cat6` | категории в стиле MS-50G | таблица и обработчик экрана |
-| `dialup-smart-ui` | динамическая частота UI и пропуск холостой перерисовки | кэшируемый код `0xC00F4800`, переменные `0xC00F2A00` |
+| `dialup-smart-ui` | динамическая частота UI и пропуск холостой перерисовки | код `0xC00F4800`; `LASTTS` в кэше, статус в C10 |
 | `dialup-expr` | АЦП батареи в `B14[115]` | хук задачи ОС |
 | `dialup-zdl60` | пул 64 КиБ, `0xC0198000..0xC01EFFFF` | таблицы размера и адресов |
 | `dialup-fastanim` | быстрая анимация | меньшая задержка шагов |
-| `dialup-arena-expand` | эффект запрашивает обычный `ctx[3]` и получает расширенную арену | одноразовый патч рабочей таблицы дескрипторов |
+| `dialup-arena-expand` | эффект запрашивает обычный `ctx[3]` и получает расширенную арену | одноразовый патч таблицы и возврат исходного `CALLP` |
 
 Полный список — [HOOKS.md](HOOKS.md). Текущее состояние проверок — [STATUS.md](STATUS.md). Правила сборки ZDL для DU 5.92 — [ZDL-RULES-DU590.md](docs/ZDL-RULES-DU590.md).
 
@@ -30,7 +31,7 @@
 | `firmware/dialup5-cfw.exe` | установщик — [скачать](https://github.com/Senty3kat/dialup5-cfw/raw/master/firmware/dialup5-cfw.exe) |
 | `firmware/bin/` | четыре изменённых BIN-образа |
 
-SHA256 установщика: `6BA084B99E1D9F4E2E080050E9BEA874F23D1773110E943A56CF0D09F194AC58`.
+SHA256 установщика: `68E8959CEAA6C746F0542C9FBC26379A6545792920D8CF262E2C7EA5C53E7E1E`.
 
 Готовый установщик 5.92 лежит в `firmware/` и доступен по прямой ссылке выше. Отдельный релиз для 5.92 не создавался.
 
@@ -73,12 +74,13 @@ Version shown on the pedal: `DU5.92`. This is the reference `DU5-smart-ui-cached
 | `dialup-logo` | `DIAL-UP 5.9` logo | graphics in `BIN/133` |
 | `dialup-nodsplimit` | removes the `DSP Full` limit | cost-check patch |
 | `dialup-oc408` | 408 MHz core, about +35% | frequency and divider patch |
+| `dialup-sdram-timing` | CL2, tRFC7, tRAS6, tRC10, tRCD2, tRP2, tWR1, tRRD1, T_RAS_MAX10 | values in `oc_boot.asm`, applied before the OS entry |
 | `dialup-cat6` | MS-50G-style category screen | tile table and screen handler |
-| `dialup-smart-ui` | dynamic UI FPS and idle redraw skip | cached code at `0xC00F4800`, variables at `0xC00F2A00` |
+| `dialup-smart-ui` | dynamic UI FPS and idle redraw skip | code at `0xC00F4800`; `LASTTS` cached, status in C10 |
 | `dialup-expr` | battery ADC in `B14[115]` | OS task hook |
 | `dialup-zdl60` | 64 KiB pool, `0xC0198000..0xC01EFFFF` | size and address tables |
 | `dialup-fastanim` | fast animation | shorter step delay |
-| `dialup-arena-expand` | an effect requests ordinary `ctx[3]` and receives an expanded arena | one-time patch of the working descriptor table |
+| `dialup-arena-expand` | an effect requests ordinary `ctx[3]` and receives an expanded arena | one-time table patch and original `CALLP` restore |
 
 Full list: [HOOKS.md](HOOKS.md). Current test status: [STATUS.md](STATUS.md). ZDL build rules for DU 5.92: [ZDL-RULES-DU590.md](docs/ZDL-RULES-DU590.md).
 
@@ -89,7 +91,7 @@ Full list: [HOOKS.md](HOOKS.md). Current test status: [STATUS.md](STATUS.md). ZD
 | `firmware/dialup5-cfw.exe` | installer — [download](https://github.com/Senty3kat/dialup5-cfw/raw/master/firmware/dialup5-cfw.exe) |
 | `firmware/bin/` | four modified BIN images |
 
-Installer SHA256: `6BA084B99E1D9F4E2E080050E9BEA874F23D1773110E943A56CF0D09F194AC58`.
+Installer SHA256: `68E8959CEAA6C746F0542C9FBC26379A6545792920D8CF262E2C7EA5C53E7E1E`.
 
 The 5.92 installer is in `firmware/` and available through the direct link above. No separate 5.92 release was created.
 

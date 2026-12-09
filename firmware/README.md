@@ -8,9 +8,9 @@
 | `DialUp-CFW-5.92-oc408-ms70cdr-2.10.exe` | Тот же установщик с именем по версии |
 | `bin/` | Четыре изменённых BIN-образа |
 
-SHA256: `6BA084B99E1D9F4E2E080050E9BEA874F23D1773110E943A56CF0D09F194AC58`.
+SHA256: `68E8959CEAA6C746F0542C9FBC26379A6545792920D8CF262E2C7EA5C53E7E1E`.
 
-Сборка включает `cat6 + smart-ui + expr + zdl60 + fastanim + arena-expand` и базовые `version/logo/nodsplimit/oc408`. Тайминговые и зеркальные эксперименты в неё не входят.
+Сборка включает `cat6 + smart-ui + expr + zdl60 + fastanim + arena-expand`, финальные SDRAM-тайминги и `mirror-min`. `arena-expand` использует одноразовый патч с возвратом исходного `CALLP`.
 
 ## English
 
@@ -22,6 +22,6 @@ Version `5.92`. This is the reference `DU5-smart-ui-cached` build: the same hook
 | `DialUp-CFW-5.92-oc408-ms70cdr-2.10.exe` | Same installer, named by version |
 | `bin/` | Four modified BIN images |
 
-SHA256: `6BA084B99E1D9F4E2E080050E9BEA874F23D1773110E943A56CF0D09F194AC58`.
+SHA256: `68E8959CEAA6C746F0542C9FBC26379A6545792920D8CF262E2C7EA5C53E7E1E`.
 
-The build includes `cat6 + smart-ui + expr + zdl60 + fastanim + arena-expand` and the base `version/logo/nodsplimit/oc408` hooks. Timing and memory-mirror experiments are not included.
+The build includes `cat6 + smart-ui + expr + zdl60 + fastanim + arena-expand`, final SDRAM timings and `mirror-min`. `arena-expand` uses a one-time patch with original `CALLP` restore.
