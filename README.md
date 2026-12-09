@@ -1,29 +1,27 @@
-# DialUp CFW 5.90
+# DialUp CFW 5.91
 
 ## Русский
 
 Кастомная прошивка для Zoom MS-50G, MS-60B и MS-70CDR. Собирается из исходников репозитория на базе стокового updater 2.10; готовый установщик — в `firmware/`.
 
-Версия в меню педали: `DU5.90`.
+Версия в меню педали: `DU5.91`.
 
 ### Изменения относительно стока
 
 | Хук | Эффект | Реализация |
 |---|---|---|
-| `dialup-version` | версия `DU5.90` | патч строки версии |
+| `dialup-version` | версия `DU5.91` | патч строки версии |
 | `dialup-logo` | логотип `DIAL-UP 5.9` | графика в `BIN/133` |
 | `dialup-nodsplimit` | снят лимит `DSP Full` | патч проверки стоимости |
 | `dialup-oc408` | ядро 408 МГц, около +35% | патч частот и делителей |
 | `dialup-cat6` | категории в стиле MS-50G | таблица и обработчик экрана |
 | `dialup-fps` | перерисовка около 30 кадр/с | `FPS_TICKS=7` |
 | `dialup-expr` | АЦП батареи в `B14[115]` | хук задачи ОС |
-| `dialup-adcfast` | опрос АЦП 62,5 Гц | изменение счётчика цикла |
-| `dialup-battfix` | индикатор батареи | фиксированное значение |
 | `dialup-zdl60` | пул 64 КиБ, `0xC0198000..0xC01EFFFF` | таблицы размера и адресов |
 | `dialup-fastanim` | быстрая анимация | меньшая задержка шагов |
 | `dialup-arena-expand` | эффект запрашивает обычный `ctx[3]` и получает расширенную арену | одноразовый патч рабочей таблицы дескрипторов |
 
-Полный список — [HOOKS.md](HOOKS.md). Текущее состояние проверок — [STATUS.md](STATUS.md). Правила сборки ZDL для DU 5.90 — [ZDL-RULES-DU590.md](docs/ZDL-RULES-DU590.md).
+Полный список — [HOOKS.md](HOOKS.md). Текущее состояние проверок — [STATUS.md](STATUS.md). Правила сборки ZDL для DU 5.91 — [ZDL-RULES-DU590.md](docs/ZDL-RULES-DU590.md).
 
 ### Файлы
 
@@ -32,7 +30,7 @@
 | `firmware/dialup5-cfw.exe` | установщик — [скачать](https://github.com/Senty3kat/dialup5-cfw/raw/master/firmware/dialup5-cfw.exe) |
 | `firmware/bin/` | четыре изменённых BIN-образа |
 
-SHA256 установщика: `30C6509E3EAE7B3FFB3E445770F747C1060A798F0FA232022BAAA4EF6E73F33F`.
+SHA256 установщика: `14699A675CED78A559F7BFF3C703CF4F4417278576A37880231DFA007B19280D`.
 
 Готовый установщик также доступен в [релизе v5.90](https://github.com/Senty3kat/dialup5-cfw/releases/tag/v5.90). Релиз не пересобирался; актуальная сборка лежит в `firmware/`.
 
@@ -42,7 +40,7 @@ SHA256 установщика: `30C6509E3EAE7B3FFB3E445770F747C1060A798F0FA23202
 $env:ZOOM_UPDATER_70CDR = 'C:\zoom\ZOOM MS-70CDR v2.10 Updater.exe'
 $env:ZOOM_MS_MIDISTOMP = 'C:\zoom\ext\zoom-ms-midistomp'
 $env:ZOOM_MS_MODDING = 'C:\zoom\ext\zoom-ms-modding'
-python -I src\build_dialup4.py --no-bump --hooks=dialup-cat6,dialup-fps,dialup-expr,dialup-adcfast,dialup-battfix,dialup-zdl60,dialup-fastanim,dialup-arena-expand
+python -I src\build_dialup4.py --no-bump --hooks=dialup-cat6,dialup-fps,dialup-expr,dialup-zdl60,dialup-fastanim,dialup-arena-expand
 ```
 
 ### Проверка и откат
@@ -65,26 +63,24 @@ python -I src\build_dialup4.py --no-bump --hooks=dialup-cat6,dialup-fps,dialup-e
 
 Custom firmware for Zoom MS-50G, MS-60B and MS-70CDR. Built from source on top of the stock 2.10 updater; the ready installer is in `firmware/`.
 
-Version shown on the pedal: `DU5.90`.
+Version shown on the pedal: `DU5.91`.
 
 ### Changes
 
 | Hook | Effect | Implementation |
 |---|---|---|
-| `dialup-version` | version `DU5.90` | version-string patch |
+| `dialup-version` | version `DU5.91` | version-string patch |
 | `dialup-logo` | `DIAL-UP 5.9` logo | graphics in `BIN/133` |
 | `dialup-nodsplimit` | removes the `DSP Full` limit | cost-check patch |
 | `dialup-oc408` | 408 MHz core, about +35% | frequency and divider patch |
 | `dialup-cat6` | MS-50G-style category screen | tile table and screen handler |
 | `dialup-fps` | redraw at about 30 fps | `FPS_TICKS=7` |
 | `dialup-expr` | battery ADC in `B14[115]` | OS task hook |
-| `dialup-adcfast` | ADC polled at 62.5 Hz | loop counter change |
-| `dialup-battfix` | battery indicator | fixed value |
 | `dialup-zdl60` | 64 KiB pool, `0xC0198000..0xC01EFFFF` | size and address tables |
 | `dialup-fastanim` | fast animation | shorter step delay |
 | `dialup-arena-expand` | an effect requests ordinary `ctx[3]` and receives an expanded arena | one-time patch of the working descriptor table |
 
-Full list: [HOOKS.md](HOOKS.md). Current test status: [STATUS.md](STATUS.md). ZDL build rules for DU 5.90: [ZDL-RULES-DU590.md](docs/ZDL-RULES-DU590.md).
+Full list: [HOOKS.md](HOOKS.md). Current test status: [STATUS.md](STATUS.md). ZDL build rules for DU 5.91: [ZDL-RULES-DU590.md](docs/ZDL-RULES-DU590.md).
 
 ### Files
 
@@ -93,7 +89,7 @@ Full list: [HOOKS.md](HOOKS.md). Current test status: [STATUS.md](STATUS.md). ZD
 | `firmware/dialup5-cfw.exe` | installer — [download](https://github.com/Senty3kat/dialup5-cfw/raw/master/firmware/dialup5-cfw.exe) |
 | `firmware/bin/` | four modified BIN images |
 
-Installer SHA256: `30C6509E3EAE7B3FFB3E445770F747C1060A798F0FA232022BAAA4EF6E73F33F`.
+Installer SHA256: `14699A675CED78A559F7BFF3C703CF4F4417278576A37880231DFA007B19280D`.
 
 The installer is also attached to the [v5.90 release](https://github.com/Senty3kat/dialup5-cfw/releases/tag/v5.90). That release was not rebuilt; the current build is in `firmware/`.
 
@@ -103,7 +99,7 @@ The installer is also attached to the [v5.90 release](https://github.com/Senty3k
 $env:ZOOM_UPDATER_70CDR = 'C:\zoom\ZOOM MS-70CDR v2.10 Updater.exe'
 $env:ZOOM_MS_MIDISTOMP = 'C:\zoom\ext\zoom-ms-midistomp'
 $env:ZOOM_MS_MODDING = 'C:\zoom\ext\zoom-ms-modding'
-python -I src\build_dialup4.py --no-bump --hooks=dialup-cat6,dialup-fps,dialup-expr,dialup-adcfast,dialup-battfix,dialup-zdl60,dialup-fastanim,dialup-arena-expand
+python -I src\build_dialup4.py --no-bump --hooks=dialup-cat6,dialup-fps,dialup-expr,dialup-zdl60,dialup-fastanim,dialup-arena-expand
 ```
 
 ### Verification and rollback
