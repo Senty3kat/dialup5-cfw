@@ -35,7 +35,7 @@ VER = f"{VER_FLOAT:.2f}"
 
 OUT = HERE / "out" / f"DialUp-CFW-{VER}-ms70cdr-2.10.exe"
 OUT_FULL = HERE / "out" / f"DialUp-CFW-{VER}-full-ms70cdr-2.10.exe"
-OC_MHZ = tuple(int(x) for x in os.environ.get("DU5_OC_MHZ", "408").split(",") if x.strip())
+OC_MHZ = tuple(int(x) for x in os.environ.get("DU5_OC_MHZ", "456").split(",") if x.strip())
 out_oc = lambda mhz: HERE / "out" / f"DialUp-CFW-{VER}-oc{mhz}-ms70cdr-2.10.exe"
 MODEL = "ms70cdr-2.10"
 
@@ -425,7 +425,7 @@ def oc_variant(mhz):
     sys.path.insert(0, str(HERE))
     from overclock import plan
     from zoomms import cli, flash, parts
-    sdram_max = float(os.environ.get("DU5_SDRAM_MAX", "143.0"))
+    sdram_max = float(os.environ.get("DU5_SDRAM_MAX", "152.0"))
     m, pd, vco, (sdram, src, div5) = plan(mhz, sdram_max)        # EM638165TS-7G: 143 MHz at CL3
     if src != "sysclk5":
         raise SystemExit(f"{mhz} MHz: SDRAM would stay on VCO / 4.5; oc_boot.asm only does SYSCLK5")

@@ -5,7 +5,7 @@
 | `dialup-version` | Версия `DU5.92` | Патч строки версии |
 | `dialup-logo` | Новый логотип с надписью `DIAL-UP 5.9` | Графика в `BIN/133` |
 | `dialup-nodsplimit` | Снято ограничение `DSP Full` | Патч проверки стоимости |
-| `dialup-oc408` | Ядро 408 МГц, прирост около 35% | Патч частот и делителей |
+| `dialup-oc456` | Ядро 456 МГц, SDRAM 152 МГц | Патч частот и делителей; SDRAM выше паспорта `-7` |
 | `dialup-sdram-timing` | CL2, tRFC7, tRAS6, tRC10, tRCD2, tRP2, tWR1, tRRD1, T_RAS_MAX10 | Значения в `oc_boot.asm` до входа в ОС |
 | `dialup-cat6` | Экран категорий в стиле прошивки MS-50G | Таблица и обработчик экрана |
 | `dialup-smart-ui` | Динамическая частота UI и пропуск холостой перерисовки | Код `0xC00F4800`; `LASTTS` в кэше, статус в C10 |
@@ -21,7 +21,7 @@
 | `dialup-version` | Version `DU5.92` | Version-string patch |
 | `dialup-logo` | New logo with `DIAL-UP 5.9` | Graphics in `BIN/133` |
 | `dialup-nodsplimit` | Removes the `DSP Full` limit | Cost-check patch |
-| `dialup-oc408` | Core 408 MHz, about 35% faster | Frequency and divider patch |
+| `dialup-oc456` | Core 456 MHz, 152 MHz SDRAM | Frequency and divider patch; SDRAM above `-7` spec |
 | `dialup-sdram-timing` | CL2, tRFC7, tRAS6, tRC10, tRCD2, tRP2, tWR1, tRRD1, T_RAS_MAX10 | Values in `oc_boot.asm` before OS entry |
 | `dialup-cat6` | Category screen in MS-50G firmware style | Tile table and screen handler |
 | `dialup-smart-ui` | Dynamic UI FPS and idle redraw skip | Code at `0xC00F4800`; `LASTTS` cached, status in C10 |

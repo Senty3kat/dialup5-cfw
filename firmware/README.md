@@ -5,12 +5,12 @@
 | Файл | Описание |
 |---|---|
 | `dialup5-cfw.exe` | Актуальный установщик |
-| `DialUp-CFW-5.92-oc408-ms70cdr-2.10.exe` | Тот же установщик с именем по версии |
+| `DialUp-CFW-5.92-oc456-ms70cdr-2.10.exe` | Тот же установщик с именем по версии |
 | `bin/` | Четыре изменённых BIN-образа |
 
-SHA256: `68E8959CEAA6C746F0542C9FBC26379A6545792920D8CF262E2C7EA5C53E7E1E`.
+SHA256: `9C7E7F6B891DCB30555B26908017CE71A2648375FD06A00B5DF3C8054236A202`.
 
-Сборка включает `cat6 + smart-ui + expr + zdl60 + fastanim + arena-expand`, финальные SDRAM-тайминги и `mirror-min`. `arena-expand` использует одноразовый патч с возвратом исходного `CALLP`.
+Сборка включает `cat6 + smart-ui + expr + zdl60 + fastanim + arena-expand`, финальные SDRAM-тайминги, `mirror-min` и разгон `456/152`. `arena-expand` использует одноразовый патч с возвратом исходного `CALLP`.
 
 ## English
 
@@ -19,9 +19,9 @@ Version `5.92`. This is the reference `DU5-smart-ui-cached` build: the same hook
 | File | Description |
 |---|---|
 | `dialup5-cfw.exe` | Current installer |
-| `DialUp-CFW-5.92-oc408-ms70cdr-2.10.exe` | Same installer, named by version |
+| `DialUp-CFW-5.92-oc456-ms70cdr-2.10.exe` | Same installer, named by version |
 | `bin/` | Four modified BIN images |
 
-SHA256: `68E8959CEAA6C746F0542C9FBC26379A6545792920D8CF262E2C7EA5C53E7E1E`.
+SHA256: `9C7E7F6B891DCB30555B26908017CE71A2648375FD06A00B5DF3C8054236A202`.
 
-The build includes `cat6 + smart-ui + expr + zdl60 + fastanim + arena-expand`, final SDRAM timings and `mirror-min`. `arena-expand` uses a one-time patch with original `CALLP` restore.
+The build includes `cat6 + smart-ui + expr + zdl60 + fastanim + arena-expand`, final SDRAM timings, `mirror-min` and `456/152` overclock. `arena-expand` uses a one-time patch with original `CALLP` restore.
