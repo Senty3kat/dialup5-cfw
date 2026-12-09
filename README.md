@@ -32,7 +32,7 @@
 
 SHA256 установщика: `14699A675CED78A559F7BFF3C703CF4F4417278576A37880231DFA007B19280D`.
 
-Готовый установщик также доступен в [релизе v5.90](https://github.com/Senty3kat/dialup5-cfw/releases/tag/v5.90). Релиз не пересобирался; актуальная сборка лежит в `firmware/`.
+Готовый установщик 5.91 доступен в [релизе v5.91](https://github.com/Senty3kat/dialup5-cfw/releases/tag/v5.91) и в `firmware/`.
 
 ### Сборка
 
@@ -91,7 +91,7 @@ Full list: [HOOKS.md](HOOKS.md). Current test status: [STATUS.md](STATUS.md). ZD
 
 Installer SHA256: `14699A675CED78A559F7BFF3C703CF4F4417278576A37880231DFA007B19280D`.
 
-The installer is also attached to the [v5.90 release](https://github.com/Senty3kat/dialup5-cfw/releases/tag/v5.90). That release was not rebuilt; the current build is in `firmware/`.
+The 5.91 installer is attached to the [v5.91 release](https://github.com/Senty3kat/dialup5-cfw/releases/tag/v5.91) and is also in `firmware/`.
 
 ### Build
 
