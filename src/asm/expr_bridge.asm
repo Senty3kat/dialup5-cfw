@@ -17,6 +17,17 @@
 
 BATT_POLL       .set    0xC00D7268      ; original OS battery/ADC task (cheap, every UI tick)
 EXPR_ENTRY      .set    0xC00F18A0      ; active + arena base, written by ExprPedal.ZDL
+EDMA_FLAG_OFS   .set    40              ; spare word in EXPR_CFG
+
+; One-time EDMA3 proof: copy 1024 bytes from the mirrored font table to
+; an uncached scratch buffer. No interrupt, no chaining.
+PARAM31         .set    0x01C043E0
+EDMA_ESR        .set    0x01C01010
+EDMA_OPT        .set    0x00000000
+EDMA_SRC        .set    0xC10E87D8
+EDMA_ABCNT      .set    0x00010400
+EDMA_DST        .set    0xC10F4000
+EDMA_LINK       .set    0xFFFF0000
 
 FX_SET_PARAM    .set    0xC00BB600
 FX_PARAM_DESC   .set    0xC00B056C
@@ -43,6 +54,55 @@ expr_bridge:
         STW     .D2T2   B0, *+B15(12)
         STW     .D2T2   B4, *+B15(8)
 
+        ; 0. One-time EDMA channel 31 proof transfer.
+        MVKL    .S1     EXPR_ENTRY,A10
+        MVKH    .S1     EXPR_ENTRY,A10
+        LDW     .D1T1   *+A10(EDMA_FLAG_OFS),A0
+        NOP     4
+        CMPEQ   .L1     0,A0,A0
+   [!A0] B      .S1     skip_edma
+        NOP     5
+        MVK     .S1     1,A0
+        STW     .D1T1   A0,*+A10(EDMA_FLAG_OFS)
+
+        MVKL    .S1     PARAM31,A0
+        MVKH    .S1     PARAM31,A0
+
+        MVKL    .S1     EDMA_OPT,A2
+        MVKH    .S1     EDMA_OPT,A2
+        STW     .D1T1   A2,*+A0(0)
+
+        MVKL    .S1     EDMA_SRC,A2
+        MVKH    .S1     EDMA_SRC,A2
+        STW     .D1T1   A2,*+A0(4)
+
+        MVKL    .S1     EDMA_ABCNT,A2
+        MVKH    .S1     EDMA_ABCNT,A2
+        STW     .D1T1   A2,*+A0(8)
+
+        MVKL    .S1     EDMA_DST,A2
+        MVKH    .S1     EDMA_DST,A2
+        STW     .D1T1   A2,*+A0(12)
+
+        MVK     .S1     0,A2
+        STW     .D1T1   A2,*+A0(16)
+
+        MVKL    .S1     EDMA_LINK,A2
+        MVKH    .S1     EDMA_LINK,A2
+        STW     .D1T1   A2,*+A0(20)
+
+        MVK     .S1     0,A2
+        STW     .D1T1   A2,*+A0(24)
+        MVK     .S1     1,A2
+        STW     .D1T1   A2,*+A0(28)
+
+        MVKL    .S1     EDMA_ESR,A0
+        MVKH    .S1     EDMA_ESR,A0
+        MVKL    .S1     0x80000000,A2
+        MVKH    .S1     0x80000000,A2
+        STW     .D1T1   A2,*A0
+
+skip_edma:
         ; 1. Run the original OS battery/ADC task (writes the raw byte).
         MVKL    .S2     BATT_POLL, B0
         MVKH    .S2     BATT_POLL, B0

@@ -34,6 +34,17 @@ status = (
     + bytes([1, 0xF7])
 )
 
+# L2 hot-state table for opt-in ZDL effects. It lives in the same one-shot
+# section, so no second patch competes for the Clock_getTicks call site.
+L2_TABLE = 0xC00F3A00
+L2_BASE = 0x11800000
+L2_STRIDE = 0x2000
+l2_records = b"".join(
+    struct.pack("<IIII", 0x4C324831, 1,
+                L2_BASE + s * L2_STRIDE, L2_BASE + (s + 1) * L2_STRIDE)
+    for s in range(6)
+)
+
 site = 0xC00AB6E0
 stub = 0xC00F3400
 code = b.assemble("arena_expand")
@@ -43,12 +54,18 @@ assert len(code) <= desc_off, (hex(len(code)), hex(desc_off))
 assert desc_off + len(runtime_desc) <= status_off, (
     hex(desc_off + len(runtime_desc)), hex(status_off)
 )
+l2_table_off = L2_TABLE - stub
+assert status_off + len(status) <= l2_table_off, (
+    hex(status_off + len(status)), hex(l2_table_off)
+)
 section = (
     code
     + bytes(desc_off - len(code))
     + runtime_desc
     + bytes(status_off - desc_off - len(runtime_desc))
     + status
+    + bytes(l2_table_off - status_off - len(status))
+    + l2_records
 )
 
 yaml = f"""# DU 5.90 optional hook: automatic ctx[3] arena expansion.
@@ -77,4 +94,5 @@ p.write_text(yaml, encoding="utf-8", newline="\n")
 print(p)
 print("slots", [s for s in range(6)], "base", hex(base), "span", hex(span), "end", hex(end))
 print("status", status.hex())
-print("code", hex(len(code)), "desc_off", hex(desc_off), "status_off", hex(status_off))
+print("code", hex(len(code)), "desc_off", hex(desc_off), "status_off", hex(status_off),
+      "l2_table", hex(L2_TABLE), "l2_bytes", hex(len(l2_records)))

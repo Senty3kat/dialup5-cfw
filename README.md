@@ -4,7 +4,7 @@
 
 Кастомная прошивка для Zoom MS-50G, MS-60B и MS-70CDR. Собирается из исходников репозитория на базе стокового updater 2.10; готовый установщик — в `firmware/`.
 
-Версия в меню педали: `DU5.92`. Это эталонная сборка `DU5-smart-ui-cached`: динамический UI и пропуск холостой перерисовки при том же наборе хуков, что и в базовой прошивке.
+Версия в меню педали: `DU5.92`. Это эталонная сборка `DU5-mirror-edma`: динамический UI и пропуск холостой перерисовки при том же наборе хуков, что и в базовой прошивке.
 
 ### Изменения относительно стока
 
@@ -31,7 +31,7 @@
 | `firmware/dialup5-cfw.exe` | установщик — [скачать](https://github.com/Senty3kat/dialup5-cfw/raw/master/firmware/dialup5-cfw.exe) |
 | `firmware/bin/` | четыре изменённых BIN-образа |
 
-SHA256 установщика: `9C7E7F6B891DCB30555B26908017CE71A2648375FD06A00B5DF3C8054236A202`.
+SHA256 установщика: `9AA206EEBA705C25E03E4ABA9734B8ADAC766BD175D49F425F97D86FBA323882`.
 
 Готовый установщик 5.92 лежит в `firmware/` и доступен по прямой ссылке выше. Отдельный релиз для 5.92 не создавался.
 
@@ -41,12 +41,12 @@ SHA256 установщика: `9C7E7F6B891DCB30555B26908017CE71A2648375FD06A00B
 $env:ZOOM_UPDATER_70CDR = 'C:\zoom\ZOOM MS-70CDR v2.10 Updater.exe'
 $env:ZOOM_MS_MIDISTOMP = 'C:\zoom\ext\zoom-ms-midistomp'
 $env:ZOOM_MS_MODDING = 'C:\zoom\ext\zoom-ms-modding'
-python -I src\build_dialup4.py --no-bump --hooks=dialup-cat6,dialup-smart-ui,dialup-expr,dialup-zdl60,dialup-fastanim,dialup-arena-expand
+python -I src\build_dialup4.py --no-bump --hooks=dialup-cat6,dialup-smart-ui,dialup-expr,dialup-zdl60,dialup-fastanim,dialup-arena-expand,dialup-ui-data-mirror
 ```
 
 ### Проверка и откат
 
-Проверено в эмуляторе на MS-70CDR 2.10: `halted=0`, `underruns=0`, `overruns=0`, EDMA errors=0. Для MS-60B и MS-50G поддержка заявлена, отдельное тестирование не проводилось.
+Проверено в эмуляторе на MS-70CDR 2.10: `halted=0`, `underruns=0`, `overruns=0`, EDMA errors=0. Работоспособность на железе подтверждена пользователем. Для MS-60B и MS-50G поддержка заявлена, отдельное тестирование не проводилось.
 
 Сборку стоит прогнать в [эмуляторе](https://github.com/Senty3kat/zoom-ms-emulator) до прошивки: это дешевле, чем восстанавливать педаль после неудачной прошивки. Для отката — UP+DOWN и стоковый updater.
 
@@ -64,7 +64,7 @@ python -I src\build_dialup4.py --no-bump --hooks=dialup-cat6,dialup-smart-ui,dia
 
 Custom firmware for Zoom MS-50G, MS-60B and MS-70CDR. Built from source on top of the stock 2.10 updater; the ready installer is in `firmware/`.
 
-Version shown on the pedal: `DU5.92`. This is the reference `DU5-smart-ui-cached` build: dynamic UI FPS and idle redraw skip with the same hook set as the base firmware.
+Version shown on the pedal: `DU5.92`. This is the reference `DU5-mirror-edma` build: dynamic UI FPS and idle redraw skip with the same hook set as the base firmware.
 
 ### Changes
 
@@ -77,10 +77,11 @@ Version shown on the pedal: `DU5.92`. This is the reference `DU5-smart-ui-cached
 | `dialup-sdram-timing` | CL2, tRFC7, tRAS6, tRC10, tRCD2, tRP2, tWR1, tRRD1, T_RAS_MAX10 | values in `oc_boot.asm`, applied before the OS entry |
 | `dialup-cat6` | MS-50G-style category screen | tile table and screen handler |
 | `dialup-smart-ui` | dynamic UI FPS and idle redraw skip | code at `0xC00F4800`; `LASTTS` cached, status in C10 |
-| `dialup-expr` | battery ADC in `B14[115]` | OS task hook |
+| `dialup-expr` | expression ADC in `B14[115]` | code in C10 through a minimal wrapper, one-shot EDMA proof on channel 31 |
 | `dialup-zdl60` | 64 KiB pool, `0xC0198000..0xC01EFFFF` | size and address tables |
 | `dialup-fastanim` | fast animation | shorter step delay |
-| `dialup-arena-expand` | an effect requests ordinary `ctx[3]` and receives an expanded arena | one-time table patch and original `CALLP` restore |
+| `dialup-arena-expand` | an effect requests ordinary `ctx[3]` and receives an expanded arena | one-time table patch, L2 table for opt-in ZDL, original `CALLP` restore |
+| `dialup-ui-data-mirror` | fonts, glyphs, icons and category strings in the uncached mirror | data and 17 `MVKH` writes, no trampoline |
 
 Full list: [HOOKS.md](HOOKS.md). Current test status: [STATUS.md](STATUS.md). ZDL build rules for DU 5.92: [ZDL-RULES-DU590.md](docs/ZDL-RULES-DU590.md).
 
@@ -91,7 +92,7 @@ Full list: [HOOKS.md](HOOKS.md). Current test status: [STATUS.md](STATUS.md). ZD
 | `firmware/dialup5-cfw.exe` | installer — [download](https://github.com/Senty3kat/dialup5-cfw/raw/master/firmware/dialup5-cfw.exe) |
 | `firmware/bin/` | four modified BIN images |
 
-Installer SHA256: `9C7E7F6B891DCB30555B26908017CE71A2648375FD06A00B5DF3C8054236A202`.
+Installer SHA256: `9AA206EEBA705C25E03E4ABA9734B8ADAC766BD175D49F425F97D86FBA323882`.
 
 The 5.92 installer is in `firmware/` and available through the direct link above. No separate 5.92 release was created.
 
@@ -101,12 +102,12 @@ The 5.92 installer is in `firmware/` and available through the direct link above
 $env:ZOOM_UPDATER_70CDR = 'C:\zoom\ZOOM MS-70CDR v2.10 Updater.exe'
 $env:ZOOM_MS_MIDISTOMP = 'C:\zoom\ext\zoom-ms-midistomp'
 $env:ZOOM_MS_MODDING = 'C:\zoom\ext\zoom-ms-modding'
-python -I src\build_dialup4.py --no-bump --hooks=dialup-cat6,dialup-smart-ui,dialup-expr,dialup-zdl60,dialup-fastanim,dialup-arena-expand
+python -I src\build_dialup4.py --no-bump --hooks=dialup-cat6,dialup-smart-ui,dialup-expr,dialup-zdl60,dialup-fastanim,dialup-arena-expand,dialup-ui-data-mirror
 ```
 
 ### Verification and rollback
 
-Verified in the emulator on MS-70CDR 2.10: `halted=0`, `underruns=0`, `overruns=0`, EDMA errors=0. Support for MS-60B and MS-50G is declared, but separate testing was not performed.
+Verified in the emulator on MS-70CDR 2.10: `halted=0`, `underruns=0`, `overruns=0`, EDMA errors=0. Hardware operation was confirmed by the user. Support for MS-60B and MS-50G is declared, but separate testing was not performed.
 
 Run the build in the [emulator](https://github.com/Senty3kat/zoom-ms-emulator) before flashing: it is cheaper than recovering a pedal after a bad flash. For rollback use UP+DOWN and the stock updater.
 
