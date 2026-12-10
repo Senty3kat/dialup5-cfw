@@ -146,9 +146,15 @@ bp_ret:
 pd_tmp:
         LDW     .D1T1   *+A4(12), A0         ; max
         NOP     4
-        MPY32U  .M1     B7, A0, A1:A0        ; pedal * max
+        MPY32U  .M1     B7, A0, A1:A0        ; x = pedal * max
         NOP     3
-        SHRU    .S1     A0, 8, A6            ; value
+        ADDK    .S1     127, A0              ; round to nearest for /255
+        MVKL    .S1     0x101011, A5         ; ceil(2^28 / 255)
+        MVKH    .S1     0x101011, A5
+        NOP     2
+        MPY32U  .M1     A0, A5, A1:A0        ; x * recip (Q28)
+        NOP     3
+        SHRU    .S1     A1, 4, A6            ; high word >> 4 = x / 255
         MV      .L1     A6, A9
         MV      .L1     A9, A4               ; slot for desc restored below
 
