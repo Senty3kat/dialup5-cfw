@@ -25,7 +25,7 @@
 | `dialup-sdram-timing` | CL2, tRFC7, tRAS6, tRC10, tRCD2, tRP2, tWR1, tRRD1, T_RAS_MAX10 | Values in `oc_boot.asm` before OS entry |
 | `dialup-cat6` | Category screen in MS-50G firmware style | Tile table and screen handler |
 | `dialup-smart-ui` | Dynamic UI FPS and idle redraw skip | Audio and FPS code in C10 through minimal wrappers; `LASTTS` cached, status in C10 |
-| `dialup-expr` | Expression: ADC in `B14[115]`, AC battery indicator, 62.5 Hz polling | Code in C10 through a wrapper, one-shot EDMA proof on channel 31 |
+| `dialup-expr` | Expression: ADC in `B14[115]`, AC battery indicator, 62.5 Hz polling | Code in C10 through a wrapper, one-shot EDMA proof on channel 31; exact /255 scaling |
 | `dialup-zdl60` | 64 KiB pool, addresses `0xC0198000..0xC01EFFFF` | Size and address tables |
 | `dialup-fastanim` | Fast animation | Shorter step delay |
 | `dialup-arena-expand` | An effect requests ordinary `ctx[3]` and receives an expanded arena | One-time table patch, L2 table for opt-in ZDL, original `CALLP` restore |

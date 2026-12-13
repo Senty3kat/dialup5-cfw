@@ -154,7 +154,9 @@ pd_tmp:
         NOP     2
         MPY32U  .M1     A0, A5, A1:A0        ; x * recip (Q28)
         NOP     3
-        SHRU    .S1     A1, 4, A6            ; high word >> 4 = x / 255
+        SHL     .S1     A1, 4, A6            ; high word << 4
+        SHRU    .S1     A0, 28, A7           ; low word >> 28
+        OR      .L1     A6, A7, A6           ; value = (x * R) >> 28 = x / 255
         MV      .L1     A6, A9
         MV      .L1     A9, A4               ; slot for desc restored below
 

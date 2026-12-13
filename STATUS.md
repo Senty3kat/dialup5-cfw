@@ -6,7 +6,7 @@
 
 Актуальная сборка включает `cat6 + smart-ui + expr + zdl60 + fastanim + arena-expand + ui-data-mirror`, финальные SDRAM-тайминги, зеркало кода и данных C10, разгон `456/152`. Проверка в эмуляторе пройдена: `halted=0`, `underruns=0`, `overruns=0`, EDMA errors=0. Работоспособность на железе подтверждена пользователем.
 
-SHA256 актуального установщика: `0B57396FAA30F2EC3AC254B42678AB26DAED2AB8DAD44FBC25CA22BAFB25F44C`.
+SHA256 актуального установщика: `ED107328F059AE72027BA94F0FCB8DF4E02C0CAE6E19C24247E14A75DBCCE8AD`.
 
 Отдельный релиз и тег для 5.92 не создавались; актуальный установщик лежит в `firmware/dialup5-cfw.exe`.
 
@@ -18,6 +18,6 @@ Overclocking gives about 35% more performance. Only the hooks listed in `HOOKS.m
 
 The current build includes `cat6 + smart-ui + expr + zdl60 + fastanim + arena-expand + ui-data-mirror`, final SDRAM timings, C10 code/data mirror and `456/152` overclock. Emulator verification passed: `halted=0`, `underruns=0`, `overruns=0`, EDMA errors=0. Hardware operation was confirmed by the user.
 
-Current installer SHA256: `0B57396FAA30F2EC3AC254B42678AB26DAED2AB8DAD44FBC25CA22BAFB25F44C`.
+Current installer SHA256: `ED107328F059AE72027BA94F0FCB8DF4E02C0CAE6E19C24247E14A75DBCCE8AD`.
 
 No separate 5.92 release or tag was created; the current installer is in `firmware/dialup5-cfw.exe`.

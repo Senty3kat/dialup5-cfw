@@ -202,11 +202,11 @@ def expr_yaml():
     code = assemble("expr_bridge")
     mirror = os.environ.get("DU5_EXPR_MIRROR", "1") == "1"
     code_addr = 0xC10F1900 if mirror else 0xC00F1900
-    call_data = callp(0xC00C6A88, 0xC00F1B00) if mirror else "12d05510"
+    call_data = callp(0xC00C6A88, 0xC00F1C00) if mirror else "12d05510"
     wrapper = assemble("expr_c10_wrapper") if mirror else b""
     wrapper_section = (
         f"  - model: {MODEL}\n"
-        "    addr: 0xC00F1B00\n"
+        "    addr: 0xC00F1C00\n"
         "    source: cfw/dialup/asm/expr_c10_wrapper.asm\n"
         f'    data: "{wrapper.hex()}"\n'
     ) if mirror else ""
