@@ -5,7 +5,7 @@
 | `dialup-version` | Версия `DU5.92` | Патч строки версии |
 | `dialup-logo` | Новый логотип с надписью `DIAL-UP 5.9` | Графика в `BIN/133` |
 | `dialup-nodsplimit` | Снято ограничение `DSP Full` | Патч проверки стоимости |
-| `dialup-oc456` | Ядро 456 МГц, SDRAM 152 МГц | Патч частот и делителей; SDRAM выше паспорта `-7` |
+| `dialup-oc456` | Ядро 456 МГц, SDRAM 152 МГц, LCD SPI 38 МГц, ADC SPI1 38 МГц | Патч частот и делителей; SDRAM выше паспорта `-7`, частоты SPI подтверждены на железе |
 | `dialup-sdram-timing` | CL2, tRFC7, tRAS6, tRC10, tRCD2, tRP2, tWR1, tRRD1, T_RAS_MAX10 | Значения в `oc_boot.asm` до входа в ОС |
 | `dialup-cat6` | Экран категорий в стиле прошивки MS-50G | Таблица и обработчик экрана |
 | `dialup-smart-ui` | Динамическая частота UI и пропуск холостой перерисовки | Код `0xC00F4800`; `LASTTS` в кэше, статус в C10 |
@@ -21,13 +21,13 @@
 | `dialup-version` | Version `DU5.92` | Version-string patch |
 | `dialup-logo` | New logo with `DIAL-UP 5.9` | Graphics in `BIN/133` |
 | `dialup-nodsplimit` | Removes the `DSP Full` limit | Cost-check patch |
-| `dialup-oc456` | Core 456 MHz, 152 MHz SDRAM | Frequency and divider patch; SDRAM above `-7` spec |
+| `dialup-oc456` | Core 456 MHz, 152 MHz SDRAM, 38 MHz LCD SPI, 38 MHz ADC SPI1 | Frequency and divider patch; SDRAM above `-7` spec, SPI clocks confirmed on hardware |
 | `dialup-sdram-timing` | CL2, tRFC7, tRAS6, tRC10, tRCD2, tRP2, tWR1, tRRD1, T_RAS_MAX10 | Values in `oc_boot.asm` before OS entry |
 | `dialup-cat6` | Category screen in MS-50G firmware style | Tile table and screen handler |
 | `dialup-smart-ui` | Dynamic UI FPS and idle redraw skip | Audio and FPS code in C10 through minimal wrappers; `LASTTS` cached, status in C10 |
 | `dialup-expr` | Expression: ADC in `B14[115]`, AC battery indicator, 62.5 Hz polling | Code in C10 through a wrapper, one-shot EDMA proof on channel 31; exact /255 scaling |
 | `dialup-zdl60` | 64 KiB pool, addresses `0xC0198000..0xC01EFFFF` | Size and address tables |
 | `dialup-fastanim` | Fast animation | Shorter step delay |
-| `dialup-arena-expand` | An effect requests ordinary `ctx[3]` and receives an expanded arena | One-time table patch, L2 table for opt-in ZDL, original `CALLP` restore |
+| `dialup-arena-expand` | An effect requests ordinary `ctx[3]` and receives an expanded arena | One-time table patch without L2 table, original `CALLP` restore |
 | `dialup-ui-data-mirror` | Fonts, glyphs, icons and category strings in the uncached mirror | Data and 17 `MVKH` writes, no trampoline |
 

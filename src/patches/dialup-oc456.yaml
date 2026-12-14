@@ -5,7 +5,7 @@
 name: dialup-oc456
 description: Overclock to 456 MHz before the OS starts
 builds: [ms70cdr-2.10]
-# SPI0 at SYSCLK2 228 MHz: LCD /6 = 38.00 MHz, flash /5 = 45.6 MHz
+# SPI at SYSCLK2 228 MHz: LCD /6 = 38.00 MHz, flash /5 = 45.6 MHz, ADC SPI1 /6 = 38.00 MHz
 write:
   - model: ms70cdr-2.10
     addr: 0xC00DB470
@@ -15,6 +15,10 @@ write:
     addr: 0xC00DB484
     expect: "2a040100"
     data: "2a040200"
+  - model: ms70cdr-2.10
+    addr: 0xC00DB40C
+    expect: "2a841200"
+    data: "2a840200"
 section:
   - model: ms70cdr-2.10
     addr: 0x80000000

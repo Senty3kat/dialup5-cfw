@@ -377,21 +377,32 @@ SPI_STOCK_FROM = 360           # 360 MHz ran on the pedal with the stock SPI div
 
 
 def spi_writes(mhz):
-    """SPI0 runs on SYSCLK2 = core / 2. The OS sets its two formats once (0xC00DB440):
-    SPIFMT0 0x00029508 (LCD) and SPIFMT1 0x00020208 (flash), as MVK constants at
-    0xC00DB470 / 0xC00DB484. Above SPI_STOCK_FROM the dividers are raised; LCD target
-    comes from DU5_LCD_MHZ (default 38.0 MHz, confirmed on hardware) and flash stays
-    <= 50 MHz. Returns yaml 'write:' text or ''."""
+    """SPI0/SPI1 formats at SYSCLK2 = core / 2. The OS sets them once (0xC00DB400/0xC00DB440):
+    SPI0 SPIFMT0 0x00029508 (LCD, MVK at 0xC00DB470), SPI0 SPIFMT1 0x00020208
+    (flash, MVK at 0xC00DB484), SPI1 SPIFMT0 0x00022508 (ADC, MVK at 0xC00DB40C).
+    Above SPI_STOCK_FROM targets come from DU5_LCD_MHZ, DU5_FLASH_MHZ and DU5_ADC_MHZ.
+    Defaults are hardware-confirmed: LCD 38.0 MHz, flash 50.0 (actual 45.6 MHz),
+    ADC 38.0 MHz. Returns yaml 'write:' text or ''."""
     if mhz <= SPI_STOCK_FROM:
         return ""
     sysclk2 = mhz / 2
     lcd_mhz = float(os.environ.get("DU5_LCD_MHZ", "38.0"))
-    ps0, ps1 = math.ceil(sysclk2 / lcd_mhz) - 1, math.ceil(sysclk2 / 50.0) - 1
+    flash_mhz = float(os.environ.get("DU5_FLASH_MHZ", "50.0"))
+    adc_mhz = float(os.environ.get("DU5_ADC_MHZ", "38.0"))
+    ps0 = math.ceil(sysclk2 / lcd_mhz) - 1
+    ps1 = math.ceil(sysclk2 / flash_mhz) - 1
+    ps_adc = math.ceil(sysclk2 / adc_mhz) - 1
     mvk = lambda word, c: struct.pack("<I", (word & ~(0xFFFF << 7)) | (c << 7)).hex()
-    lines = [f"# SPI0 at SYSCLK2 {sysclk2:.0f} MHz: LCD /{ps0 + 1} = {sysclk2 / (ps0 + 1):.2f} MHz, "
-             f"flash /{ps1 + 1} = {sysclk2 / (ps1 + 1):.1f} MHz", "write:"]
-    for addr, word, c in ((0xC00DB470, 0x03CA8428, (ps0 << 8) | 0x08), (0xC00DB484, 0x0001042A, (ps1 << 8) | 0x08)):
-        assert (word >> 7) & 0xFFFF in (0x9508, 0x0208)
+    lines = [f"# SPI at SYSCLK2 {sysclk2:.0f} MHz: LCD /{ps0 + 1} = {sysclk2 / (ps0 + 1):.2f} MHz, "
+             f"flash /{ps1 + 1} = {sysclk2 / (ps1 + 1):.1f} MHz, "
+             f"ADC SPI1 /{ps_adc + 1} = {sysclk2 / (ps_adc + 1):.2f} MHz", "write:"]
+    patches = (
+        (0xC00DB470, 0x03CA8428, (ps0 << 8) | 0x08, 0x9508),
+        (0xC00DB484, 0x0001042A, (ps1 << 8) | 0x08, 0x0208),
+        (0xC00DB40C, 0x0012842A, (ps_adc << 8) | 0x08, 0x2508),
+    )
+    for addr, word, c, expected in patches:
+        assert (word >> 7) & 0xFFFF == expected
         lines += [f"  - model: {MODEL}", f"    addr: 0x{addr:08X}",
                   f'    expect: "{struct.pack("<I", word).hex()}"', f'    data: "{mvk(word, c)}"']
     return "\n".join(lines) + "\n"
