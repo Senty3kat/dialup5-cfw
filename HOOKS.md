@@ -2,7 +2,7 @@
 
 | Хук | Что делает | Как реализовано |
 |---|---|---|
-| `dialup-version` | Версия `DU5.92` | Патч строки версии |
+| `dialup-version` | Версия `DU5.93` | Патч строки версии |
 | `dialup-logo` | Новый логотип с надписью `DIAL-UP 5.9` | Графика в `BIN/133` |
 | `dialup-nodsplimit` | Снято ограничение `DSP Full` | Патч проверки стоимости |
 | `dialup-oc456` | Ядро 456 МГц, SDRAM 152 МГц, LCD SPI 45,6 МГц (`h0001`), ADC SPI1 38 МГц | Патч частот и делителей; SDRAM выше паспорта `-7`, частоты SPI подтверждены на железе |
@@ -18,7 +18,7 @@
 
 | Hook | What it does | How it is implemented |
 |---|---|---|
-| `dialup-version` | Version `DU5.92` | Version-string patch |
+| `dialup-version` | Version `DU5.93` | Version-string patch |
 | `dialup-logo` | New logo with `DIAL-UP 5.9` | Graphics in `BIN/133` |
 | `dialup-nodsplimit` | Removes the `DSP Full` limit | Cost-check patch |
 | `dialup-oc456` | Core 456 MHz, 152 MHz SDRAM, 45.6 MHz LCD SPI (`h0001`), 38 MHz ADC SPI1 | Frequency and divider patch; SDRAM above `-7` spec, SPI clocks confirmed on hardware |
