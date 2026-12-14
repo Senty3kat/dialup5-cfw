@@ -378,14 +378,15 @@ SPI_STOCK_FROM = 360           # 360 MHz ran on the pedal with the stock SPI div
 
 def spi_writes(mhz):
     """SPI0 runs on SYSCLK2 = core / 2. The OS sets its two formats once (0xC00DB440):
-    SPIFMT0 0x00029508 (LCD, /150 = 1 MHz at stock) and SPIFMT1 0x00020208 (flash, /3 = 50 MHz),
-    as MVK constants at 0xC00DB470 / 0xC00DB484. At 384 MHz the pedal showed a file system
-    error (-10205) and a grey, ghosting LCD; above SPI_STOCK_FROM the dividers are raised so
-    the LCD stays <= 1 MHz and the flash <= 50 MHz. Returns yaml 'write:' text or ''."""
+    SPIFMT0 0x00029508 (LCD) and SPIFMT1 0x00020208 (flash), as MVK constants at
+    0xC00DB470 / 0xC00DB484. Above SPI_STOCK_FROM the dividers are raised; LCD target
+    comes from DU5_LCD_MHZ (default 38.0 MHz, confirmed on hardware) and flash stays
+    <= 50 MHz. Returns yaml 'write:' text or ''."""
     if mhz <= SPI_STOCK_FROM:
         return ""
     sysclk2 = mhz / 2
-    ps0, ps1 = math.ceil(sysclk2 / 1.0) - 1, math.ceil(sysclk2 / 50.0) - 1
+    lcd_mhz = float(os.environ.get("DU5_LCD_MHZ", "38.0"))
+    ps0, ps1 = math.ceil(sysclk2 / lcd_mhz) - 1, math.ceil(sysclk2 / 50.0) - 1
     mvk = lambda word, c: struct.pack("<I", (word & ~(0xFFFF << 7)) | (c << 7)).hex()
     lines = [f"# SPI0 at SYSCLK2 {sysclk2:.0f} MHz: LCD /{ps0 + 1} = {sysclk2 / (ps0 + 1):.2f} MHz, "
              f"flash /{ps1 + 1} = {sysclk2 / (ps1 + 1):.1f} MHz", "write:"]
