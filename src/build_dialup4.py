@@ -378,29 +378,35 @@ SPI_STOCK_FROM = 360           # 360 MHz ran on the pedal with the stock SPI div
 
 def spi_writes(mhz):
     """SPI0/SPI1 formats at SYSCLK2 = core / 2. The OS sets them once (0xC00DB400/0xC00DB440):
-    SPI0 SPIFMT0 0x00029508 (LCD, MVK at 0xC00DB470), SPI0 SPIFMT1 0x00020208
-    (flash, MVK at 0xC00DB484), SPI1 SPIFMT0 0x00022508 (ADC, MVK at 0xC00DB40C).
+    SPI0 SPIFMT0 0x00029508 (LCD, MVK at 0xC00DB470, MVKH at 0xC00DB474), SPI0 SPIFMT1
+    0x00020208 (flash, MVK at 0xC00DB484), SPI1 SPIFMT0 0x00022508 (ADC, MVK at 0xC00DB40C).
     Above SPI_STOCK_FROM targets come from DU5_LCD_MHZ, DU5_FLASH_MHZ and DU5_ADC_MHZ.
-    Defaults are hardware-confirmed: LCD 38.0 MHz, flash 50.0 (actual 45.6 MHz),
+    DU5_LCD_FMT_HIGH overrides the high 16 bits of LCD SPIFMT0 (phase/polarity/WDELAY).
+    Hardware-confirmed defaults: LCD 45.6 MHz with high 0x0001 (h0001), flash 45.6 MHz,
     ADC 38.0 MHz. Returns yaml 'write:' text or ''."""
     if mhz <= SPI_STOCK_FROM:
         return ""
     sysclk2 = mhz / 2
-    lcd_mhz = float(os.environ.get("DU5_LCD_MHZ", "38.0"))
+    lcd_mhz = float(os.environ.get("DU5_LCD_MHZ", "50.0"))
     flash_mhz = float(os.environ.get("DU5_FLASH_MHZ", "50.0"))
     adc_mhz = float(os.environ.get("DU5_ADC_MHZ", "38.0"))
+    high_raw = os.environ.get("DU5_LCD_FMT_HIGH", "0x0001").strip()
     ps0 = math.ceil(sysclk2 / lcd_mhz) - 1
     ps1 = math.ceil(sysclk2 / flash_mhz) - 1
     ps_adc = math.ceil(sysclk2 / adc_mhz) - 1
     mvk = lambda word, c: struct.pack("<I", (word & ~(0xFFFF << 7)) | (c << 7)).hex()
-    lines = [f"# SPI at SYSCLK2 {sysclk2:.0f} MHz: LCD /{ps0 + 1} = {sysclk2 / (ps0 + 1):.2f} MHz, "
+    fmt0 = ((int(high_raw, 0) << 16) if high_raw else 0x00020000) | (ps0 << 8) | 0x08
+    lines = [f"# SPI at SYSCLK2 {sysclk2:.0f} MHz: LCD /{ps0 + 1} = {sysclk2 / (ps0 + 1):.2f} MHz "
+             f"SPIFMT0={fmt0:08X}, "
              f"flash /{ps1 + 1} = {sysclk2 / (ps1 + 1):.1f} MHz, "
              f"ADC SPI1 /{ps_adc + 1} = {sysclk2 / (ps_adc + 1):.2f} MHz", "write:"]
-    patches = (
+    patches = [
         (0xC00DB470, 0x03CA8428, (ps0 << 8) | 0x08, 0x9508),
         (0xC00DB484, 0x0001042A, (ps1 << 8) | 0x08, 0x0208),
         (0xC00DB40C, 0x0012842A, (ps_adc << 8) | 0x08, 0x2508),
-    )
+    ]
+    if high_raw and int(high_raw, 0) != 0x0002:
+        patches.append((0xC00DB474, 0x03800168, int(high_raw, 0), 0x0002))
     for addr, word, c, expected in patches:
         assert (word >> 7) & 0xFFFF == expected
         lines += [f"  - model: {MODEL}", f"    addr: 0x{addr:08X}",

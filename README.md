@@ -13,7 +13,7 @@
 | `dialup-version` | версия `DU5.92` | патч строки версии |
 | `dialup-logo` | логотип `DIAL-UP 5.9` | графика в `BIN/133` |
 | `dialup-nodsplimit` | снят лимит `DSP Full` | патч проверки стоимости |
-| `dialup-oc456` | ядро 456 МГц, SDRAM 152 МГц, LCD SPI 38 МГц, ADC SPI1 38 МГц | патч частот и делителей; SDRAM выше паспорта `-7`, частоты SPI подтверждены на железе |
+| `dialup-oc456` | ядро 456 МГц, SDRAM 152 МГц, LCD SPI 45,6 МГц (`h0001`), ADC SPI1 38 МГц | патч частот и делителей; SDRAM выше паспорта `-7`, частоты SPI подтверждены на железе |
 | `dialup-sdram-timing` | CL2, tRFC7, tRAS6, tRC10, tRCD2, tRP2, tWR1, tRRD1, tRAS_MAX10 | значения в `oc_boot.asm`, применяются до входа в ОС |
 | `dialup-cat6` | категории в стиле MS-50G | таблица и обработчик экрана |
 | `dialup-smart-ui` | динамическая частота UI и пропуск холостой перерисовки | код `0xC00F4800`; `LASTTS` в кэше, статус в C10 |
@@ -31,7 +31,7 @@
 | `firmware/dialup5-cfw.exe` | установщик — [скачать](https://github.com/Senty3kat/dialup5-cfw/raw/master/firmware/dialup5-cfw.exe) |
 | `firmware/bin/` | четыре изменённых BIN-образа |
 
-SHA256 установщика: `C9171215FFBE5B28AAFB6BB4AD52992C33607A22CC0297D76A507ACAB4EB1384`.
+SHA256 установщика: `34556013B713FF124DA9067DE4205993154B5135853D6443CD8E8916554D4F1A`.
 
 Готовый установщик 5.92 лежит в `firmware/` и доступен по прямой ссылке выше. Отдельный релиз для 5.92 не создавался.
 
@@ -73,7 +73,7 @@ Version shown on the pedal: `DU5.92`. This is the reference `DU5-mirror-edma` bu
 | `dialup-version` | version `DU5.92` | version-string patch |
 | `dialup-logo` | `DIAL-UP 5.9` logo | graphics in `BIN/133` |
 | `dialup-nodsplimit` | removes the `DSP Full` limit | cost-check patch |
-| `dialup-oc456` | 456 MHz core, 152 MHz SDRAM, 38 MHz LCD SPI, 38 MHz ADC SPI1 | frequency and divider patch; SDRAM above `-7` spec, SPI clocks confirmed on hardware |
+| `dialup-oc456` | 456 MHz core, 152 MHz SDRAM, 45.6 MHz LCD SPI (`h0001`), 38 MHz ADC SPI1 | frequency and divider patch; SDRAM above `-7` spec, SPI clocks confirmed on hardware |
 | `dialup-sdram-timing` | CL2, tRFC7, tRAS6, tRC10, tRCD2, tRP2, tWR1, tRRD1, T_RAS_MAX10 | values in `oc_boot.asm`, applied before the OS entry |
 | `dialup-cat6` | MS-50G-style category screen | tile table and screen handler |
 | `dialup-smart-ui` | dynamic UI FPS and idle redraw skip | code at `0xC00F4800`; `LASTTS` cached, status in C10 |
@@ -92,7 +92,7 @@ Full list: [HOOKS.md](HOOKS.md). Current test status: [STATUS.md](STATUS.md). ZD
 | `firmware/dialup5-cfw.exe` | installer — [download](https://github.com/Senty3kat/dialup5-cfw/raw/master/firmware/dialup5-cfw.exe) |
 | `firmware/bin/` | four modified BIN images |
 
-Installer SHA256: `C9171215FFBE5B28AAFB6BB4AD52992C33607A22CC0297D76A507ACAB4EB1384`.
+Installer SHA256: `34556013B713FF124DA9067DE4205993154B5135853D6443CD8E8916554D4F1A`.
 
 The 5.92 installer is in `firmware/` and available through the direct link above. No separate 5.92 release was created.
 
