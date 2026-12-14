@@ -31,7 +31,7 @@
 | `firmware/dialup5-cfw.exe` | установщик — [скачать](https://github.com/Senty3kat/dialup5-cfw/raw/master/firmware/dialup5-cfw.exe) |
 | `firmware/bin/` | четыре изменённых BIN-образа |
 
-SHA256 установщика: `ED107328F059AE72027BA94F0FCB8DF4E02C0CAE6E19C24247E14A75DBCCE8AD`.
+SHA256 установщика: `02C957AE4E4E761F0E1A577815375B70B395B3BB665DB755B0C211948A3A1DD0`.
 
 Готовый установщик 5.92 лежит в `firmware/` и доступен по прямой ссылке выше. Отдельный релиз для 5.92 не создавался.
 
@@ -92,7 +92,7 @@ Full list: [HOOKS.md](HOOKS.md). Current test status: [STATUS.md](STATUS.md). ZD
 | `firmware/dialup5-cfw.exe` | installer — [download](https://github.com/Senty3kat/dialup5-cfw/raw/master/firmware/dialup5-cfw.exe) |
 | `firmware/bin/` | four modified BIN images |
 
-Installer SHA256: `ED107328F059AE72027BA94F0FCB8DF4E02C0CAE6E19C24247E14A75DBCCE8AD`.
+Installer SHA256: `02C957AE4E4E761F0E1A577815375B70B395B3BB665DB755B0C211948A3A1DD0`.
 
 The 5.92 installer is in `firmware/` and available through the direct link above. No separate 5.92 release was created.
 

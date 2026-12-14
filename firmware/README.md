@@ -8,7 +8,7 @@
 | `DialUp-CFW-5.92-oc456-ms70cdr-2.10.exe` | Тот же установщик с именем по версии |
 | `bin/` | Четыре изменённых BIN-образа |
 
-SHA256: `ED107328F059AE72027BA94F0FCB8DF4E02C0CAE6E19C24247E14A75DBCCE8AD`.
+SHA256: `02C957AE4E4E761F0E1A577815375B70B395B3BB665DB755B0C211948A3A1DD0`.
 
 Сборка включает `cat6 + smart-ui + expr + zdl60 + fastanim + arena-expand + ui-data-mirror`, финальные SDRAM-тайминги, зеркало кода и данных C10, разгон `456/152`. `arena-expand` использует одноразовый патч, L2-таблицу для opt-in ZDL и возврат исходного `CALLP`.
 
@@ -22,6 +22,6 @@ Version `5.92`. This is the reference `DU5-mirror-edma` build: the same hooks as
 | `DialUp-CFW-5.92-oc456-ms70cdr-2.10.exe` | Same installer, named by version |
 | `bin/` | Four modified BIN images |
 
-SHA256: `ED107328F059AE72027BA94F0FCB8DF4E02C0CAE6E19C24247E14A75DBCCE8AD`.
+SHA256: `02C957AE4E4E761F0E1A577815375B70B395B3BB665DB755B0C211948A3A1DD0`.
 
 The build includes `cat6 + smart-ui + expr + zdl60 + fastanim + arena-expand + ui-data-mirror`, final SDRAM timings, C10 code/data mirror and `456/152` overclock. `arena-expand` uses a one-time patch with original `CALLP` restore.
