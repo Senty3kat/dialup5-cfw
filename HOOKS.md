@@ -13,6 +13,7 @@
 | `dialup-zdl60` | Пул 64 КиБ, адреса `0xC0198000..0xC01EFFFF` | Таблицы размера и адресов |
 | `dialup-fastanim` | Быстрая анимация | Меньшая задержка шагов |
 | `dialup-arena-expand` | Эффект запрашивает обычный `ctx[3]` и получает расширенную арену | Одноразовый патч таблицы и возврат исходного `CALLP` |
+| `dialup-arena-clear-final-cache` | Очистка арены слота при установке эффекта | Патч `0xC00D7B40`, очистка арены и сброс L1D/L2/L1P |
 
 ## English
 
@@ -29,5 +30,6 @@
 | `dialup-zdl60` | 64 KiB pool, addresses `0xC0198000..0xC01EFFFF` | Size and address tables |
 | `dialup-fastanim` | Fast animation | Shorter step delay |
 | `dialup-arena-expand` | An effect requests ordinary `ctx[3]` and receives an expanded arena | One-time table patch without L2 table, original `CALLP` restore |
+| `dialup-arena-clear-final-cache` | Clears the slot arena when an effect is installed | Patch at `0xC00D7B40`, arena clearing and L1D/L2/L1P flush |
 | `dialup-ui-data-mirror` | Fonts, glyphs, icons and category strings in the uncached mirror | Data and 17 `MVKH` writes, no trampoline |
 

@@ -590,7 +590,7 @@ builds: [{MODEL}]
     argv = ["build", str(UPDATER), "--build-id", MODEL, "--out", str(OUT_OC)]
     base_patches = ["dialup-version", "dialup-logo", "dialup-nodsplimit", f"dialup-oc{mhz}"]
     # expr now includes battfix + adcfast; do not offer them separately
-    optional = ["dialup-cat6", "dialup-fps", "dialup-smart-ui", "dialup-expr", "dialup-zdl60", "dialup-fastanim", "dialup-arena-expand", "dialup-arena-static", "dialup-l2-hot", "dialup-ui-data-mirror"]
+    optional = ["dialup-cat6", "dialup-fps", "dialup-smart-ui", "dialup-expr", "dialup-zdl60", "dialup-fastanim", "dialup-arena-expand", "dialup-arena-clear-final-cache", "dialup-arena-static", "dialup-l2-hot", "dialup-ui-data-mirror"]
     # --hooks=a,b,c: explicit list of OPTIONAL hooks from the GUI builder.
     # Base patches stay always. Without the flag everything is enabled (old behaviour).
     hooks_arg = next((a for a in sys.argv if a.startswith("--hooks=")), None)

@@ -21,6 +21,7 @@
 | `dialup-zdl60` | пул 64 КиБ, `0xC0198000..0xC01EFFFF` | таблицы размера и адресов |
 | `dialup-fastanim` | быстрая анимация | меньшая задержка шагов |
 | `dialup-arena-expand` | эффект запрашивает обычный `ctx[3]` и получает расширенную арену | одноразовый патч таблицы и возврат исходного `CALLP` |
+| `dialup-arena-clear-final-cache` | очистка арены слота при установке эффекта | патч `0xC00D7B40`, очистка арены и сброс L1D/L2/L1P |
 
 Полный список — [HOOKS.md](HOOKS.md). Текущее состояние проверок — [STATUS.md](STATUS.md). Правила сборки ZDL для DU 5.93 — [ZDL-RULES-DU590.md](docs/ZDL-RULES-DU590.md).
 
@@ -31,7 +32,7 @@
 | `firmware/dialup5-cfw.exe` | установщик — [скачать](https://github.com/Senty3kat/dialup5-cfw/raw/master/firmware/dialup5-cfw.exe) |
 | `firmware/bin/` | четыре изменённых BIN-образа |
 
-SHA256 установщика: `3F0D974D447800552AF3E34D6CF04302A094F28C135D5122EE4469C50975C4E4`.
+SHA256 установщика: `22AAB5B13818A8A795F3B8B028B84C48651767711E3F6A435CED9A0646FBC406`.
 
 Готовый установщик 5.93 лежит в `firmware/` и доступен по прямой ссылке выше. Создан отдельный релиз `v5.93`; состав и проверки описаны в [RELEASE-5.93.md](RELEASE-5.93.md).
 
@@ -41,7 +42,7 @@ SHA256 установщика: `3F0D974D447800552AF3E34D6CF04302A094F28C135D5122
 $env:ZOOM_UPDATER_70CDR = 'C:\zoom\ZOOM MS-70CDR v2.10 Updater.exe'
 $env:ZOOM_MS_MIDISTOMP = 'C:\zoom\ext\zoom-ms-midistomp'
 $env:ZOOM_MS_MODDING = 'C:\zoom\ext\zoom-ms-modding'
-python -I src\build_dialup4.py --no-bump --hooks=dialup-cat6,dialup-smart-ui,dialup-expr,dialup-zdl60,dialup-fastanim,dialup-arena-expand,dialup-ui-data-mirror
+python -I src\build_dialup4.py --no-bump --hooks=dialup-cat6,dialup-smart-ui,dialup-expr,dialup-zdl60,dialup-fastanim,dialup-arena-expand,dialup-arena-clear-final-cache,dialup-ui-data-mirror
 ```
 
 ### Проверка и откат
@@ -81,6 +82,7 @@ Version shown on the pedal: `DU5.93`. This is the reference `DU5-mirror-edma` bu
 | `dialup-zdl60` | 64 KiB pool, `0xC0198000..0xC01EFFFF` | size and address tables |
 | `dialup-fastanim` | fast animation | shorter step delay |
 | `dialup-arena-expand` | an effect requests ordinary `ctx[3]` and receives an expanded arena | one-time table patch without L2 table, original `CALLP` restore |
+| `dialup-arena-clear-final-cache` | clears the slot arena when an effect is installed | patch at `0xC00D7B40`, arena clearing and L1D/L2/L1P flush |
 | `dialup-ui-data-mirror` | fonts, glyphs, icons and category strings in the uncached mirror | data and 17 `MVKH` writes, no trampoline |
 
 Full list: [HOOKS.md](HOOKS.md). Current test status: [STATUS.md](STATUS.md). ZDL build rules for DU 5.93: [ZDL-RULES-DU590.md](docs/ZDL-RULES-DU590.md).
@@ -92,7 +94,7 @@ Full list: [HOOKS.md](HOOKS.md). Current test status: [STATUS.md](STATUS.md). ZD
 | `firmware/dialup5-cfw.exe` | installer — [download](https://github.com/Senty3kat/dialup5-cfw/raw/master/firmware/dialup5-cfw.exe) |
 | `firmware/bin/` | four modified BIN images |
 
-Installer SHA256: `3F0D974D447800552AF3E34D6CF04302A094F28C135D5122EE4469C50975C4E4`.
+Installer SHA256: `22AAB5B13818A8A795F3B8B028B84C48651767711E3F6A435CED9A0646FBC406`.
 
 The 5.93 installer is in `firmware/` and available through the direct link above. The separate `v5.93` release was created; details are in [RELEASE-5.93.md](RELEASE-5.93.md).
 
@@ -102,7 +104,7 @@ The 5.93 installer is in `firmware/` and available through the direct link above
 $env:ZOOM_UPDATER_70CDR = 'C:\zoom\ZOOM MS-70CDR v2.10 Updater.exe'
 $env:ZOOM_MS_MIDISTOMP = 'C:\zoom\ext\zoom-ms-midistomp'
 $env:ZOOM_MS_MODDING = 'C:\zoom\ext\zoom-ms-modding'
-python -I src\build_dialup4.py --no-bump --hooks=dialup-cat6,dialup-smart-ui,dialup-expr,dialup-zdl60,dialup-fastanim,dialup-arena-expand,dialup-ui-data-mirror
+python -I src\build_dialup4.py --no-bump --hooks=dialup-cat6,dialup-smart-ui,dialup-expr,dialup-zdl60,dialup-fastanim,dialup-arena-expand,dialup-arena-clear-final-cache,dialup-ui-data-mirror
 ```
 
 ### Verification and rollback
