@@ -15,6 +15,7 @@
 - SPI1 ADC экспрессии: 38 МГц. Подтверждено на железе; ADC081S021 имеет гарантию только до 4 МГц, поэтому это осознанный риск на конкретном экземпляре.
 - Опрос экспрессии: 62,5 Гц; применение параметра: 1 из 8 тиков, около 7,8 Гц, только при изменении байта педали.
 - Хуки: `cat6`, `smart-ui`, `expr`, `zdl60`, `fastanim`, `arena-expand`, `arena-clear-final-cache`, `ui-data-mirror`. L2-таблица из `arena-expand` удалена. Обновление 2026-12-16: добавлен `arena-clear-final-cache` для устранения грязной арены.
+- Сравнение со стоком по ёмкости и ресурсу эффектов: [DU5_593_RESOURCE_COMPARE.md](docs/DU5_593_RESOURCE_COMPARE.md). Числа нагрузки получены в эмуляторе, пороги срыва звука и работоспособность эффектов проверены на железе.
 
 ### Файлы
 
@@ -43,6 +44,7 @@ Version shown on the pedal: `DU5.93`. Supported devices: Zoom MS-50G, MS-60B and
 - SPI1 expression ADC: 38 MHz, confirmed on hardware. ADC081S021 is only rated up to 4 MHz, so this is a deliberate risk accepted for this particular pedal.
 - Expression polling: 62.5 Hz; parameter application: 1 of 8 ticks, about 7.8 Hz, only when the pedal byte changes.
 - Hooks: `cat6`, `smart-ui`, `expr`, `zdl60`, `fastanim`, `arena-expand`, `arena-clear-final-cache`, `ui-data-mirror`. The L2 table was removed from `arena-expand`. Update 2026-12-16: `arena-clear-final-cache` was added to clear stale arena data.
+- Resource and effect-capacity comparison against stock: [DU5_593_RESOURCE_COMPARE.md](docs/DU5_593_RESOURCE_COMPARE.md). Performance numbers come from the emulator; audible thresholds and effect compatibility were cross-checked on hardware.
 
 ### Files
 

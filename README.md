@@ -25,6 +25,8 @@
 
 Полный список — [HOOKS.md](HOOKS.md). Текущее состояние проверок — [STATUS.md](STATUS.md). Правила сборки ZDL для DU 5.93 — [ZDL-RULES-DU590.md](docs/ZDL-RULES-DU590.md).
 
+Сравнение DU5 5.93 со стоком по ёмкости и ресурсу эффектов — [DU5_593_RESOURCE_COMPARE.md](docs/DU5_593_RESOURCE_COMPARE.md). Числа нагрузки получены в эмуляторе `c6xboot`; пороги срыва звука и работоспособность эффектов сверены с железными прогонами.
+
 ### Файлы
 
 | Путь | Назначение |
@@ -86,6 +88,8 @@ Version shown on the pedal: `DU5.93`. This is the reference `DU5-mirror-edma` bu
 | `dialup-ui-data-mirror` | fonts, glyphs, icons and category strings in the uncached mirror | data and 17 `MVKH` writes, no trampoline |
 
 Full list: [HOOKS.md](HOOKS.md). Current test status: [STATUS.md](STATUS.md). ZDL build rules for DU 5.93: [ZDL-RULES-DU590.md](docs/ZDL-RULES-DU590.md).
+
+Resource and effect-capacity comparison against stock: [DU5_593_RESOURCE_COMPARE.md](docs/DU5_593_RESOURCE_COMPARE.md). Performance numbers come from the `c6xboot` emulator; audible thresholds and effect compatibility were cross-checked on hardware.
 
 ### Files
 
