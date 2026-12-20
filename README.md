@@ -23,7 +23,7 @@
 | `dialup-arena-expand` | эффект запрашивает обычный `ctx[3]` и получает расширенную арену | одноразовый патч таблицы и возврат исходного `CALLP` |
 | `dialup-arena-clear-final-cache` | очистка арены слота при установке эффекта | патч `0xC00D7B40`, очистка арены и сброс L1D/L2/L1P |
 | `dialup-ui-data-mirror` | шрифты, глифы, иконки и категории в некэшируемом зеркале | данные и 17 записей `MVKH`, без трамплина |
-| `dialup-tapchain` | футсвич: Play → Tap Tempo → Tuner, выход из Tuner одиночным нажатием | патч `0xC00ACFC0`, слово `HOLD FOR` подменяется перед стоковым обработчиком |
+| `dialup-tapchain` | футсвич: Play → Tap Tempo → Tuner, выход из Tuner одиночным нажатием | патчи `0xC00ACFC0`, `0xC00ACAB8`, `0xC00AC920`; `HOLD FOR` принудительно `TEMPO` при открытом экране темпа |
 
 Полный список — [HOOKS.md](HOOKS.md). Текущее состояние проверок — [STATUS.md](STATUS.md). Правила сборки ZDL для DU 5.93 — [ZDL-RULES-DU590.md](docs/ZDL-RULES-DU590.md).
 
@@ -36,7 +36,7 @@
 | `firmware/dialup5-cfw.exe` | установщик — [скачать](https://github.com/Senty3kat/dialup5-cfw/raw/master/firmware/dialup5-cfw.exe) |
 | `firmware/bin/` | четыре изменённых BIN-образа |
 
-SHA256 установщика: `E74482B10BC92BEF92F991E2C4E9453073CDC384FA1E244498651575AE7A2305`.
+SHA256 установщика: `A073403ED0174781685042F2EBF4A0F4F0DFE98D93DD9592E82F0A46A18102F9`.
 
 Готовый установщик 5.93 лежит в `firmware/` и доступен по прямой ссылке выше. Создан отдельный релиз `v5.93`; состав и проверки описаны в [RELEASE-5.93.md](RELEASE-5.93.md).
 
@@ -88,7 +88,7 @@ Version shown on the pedal: `DU5.93`. This is the reference `DU5-mirror-edma` bu
 | `dialup-arena-expand` | an effect requests ordinary `ctx[3]` and receives an expanded arena | one-time table patch without L2 table, original `CALLP` restore |
 | `dialup-arena-clear-final-cache` | clears the slot arena when an effect is installed | patch at `0xC00D7B40`, arena clearing and L1D/L2/L1P flush |
 | `dialup-ui-data-mirror` | fonts, glyphs, icons and category strings in the uncached mirror | data and 17 `MVKH` writes, no trampoline |
-| `dialup-tapchain` | footswitch: Play -> Tap Tempo -> Tuner, single press exits Tuner | patch at `0xC00ACFC0`, `HOLD FOR` is overridden before the stock handler |
+| `dialup-tapchain` | footswitch: Play -> Tap Tempo -> Tuner, single press exits Tuner | patches at `0xC00ACFC0`, `0xC00ACAB8`, `0xC00AC920`; forces `HOLD FOR = TEMPO` while the tempo screen is open |
 
 Full list: [HOOKS.md](HOOKS.md). Current test status: [STATUS.md](STATUS.md). ZDL build rules for DU 5.93: [ZDL-RULES-DU590.md](docs/ZDL-RULES-DU590.md).
 
@@ -101,7 +101,7 @@ Resource and effect-capacity comparison against stock: [DU5_593_RESOURCE_COMPARE
 | `firmware/dialup5-cfw.exe` | installer — [download](https://github.com/Senty3kat/dialup5-cfw/raw/master/firmware/dialup5-cfw.exe) |
 | `firmware/bin/` | four modified BIN images |
 
-Installer SHA256: `E74482B10BC92BEF92F991E2C4E9453073CDC384FA1E244498651575AE7A2305`.
+Installer SHA256: `A073403ED0174781685042F2EBF4A0F4F0DFE98D93DD9592E82F0A46A18102F9`.
 
 The 5.93 installer is in `firmware/` and available through the direct link above. The separate `v5.93` release was created; details are in [RELEASE-5.93.md](RELEASE-5.93.md).
 

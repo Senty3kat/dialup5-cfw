@@ -14,6 +14,14 @@ write:
     addr: 0xC00ACFC0
     expect: "13aefd1f"
     data: "12c88910"
+  - model: ms70cdr-2.10
+    addr: 0xC00ACAB8
+    expect: "12231b10"
+    data: "a8000002"
+  - model: ms70cdr-2.10
+    addr: 0xC00AC920
+    expect: "12531b10"
+    data: "a8000002"
 section:
   - model: ms70cdr-2.10
     addr: 0xC00F1D00

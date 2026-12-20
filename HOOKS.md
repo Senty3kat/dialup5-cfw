@@ -15,7 +15,7 @@
 | `dialup-arena-expand` | Эффект запрашивает обычный `ctx[3]` и получает расширенную арену | Одноразовый патч таблицы и возврат исходного `CALLP` |
 | `dialup-arena-clear-final-cache` | Очистка арены слота при установке эффекта | Патч `0xC00D7B40`, очистка арены и сброс L1D/L2/L1P |
 | `dialup-ui-data-mirror` | Шрифты, глифы, иконки и категории в некэшируемом зеркале | Данные и 17 записей `MVKH`, без трамплина |
-| `dialup-tapchain` | Футсвич: Play → Tap Tempo → Tuner, выход из Tuner одиночным нажатием | Патч `0xC00ACFC0`, подмена `HOLD FOR` перед стоковым обработчиком |
+| `dialup-tapchain` | Футсвич: Play → Tap Tempo → Tuner, выход из Tuner одиночным нажатием | Патчи `0xC00ACFC0`, `0xC00ACAB8`, `0xC00AC920`; `HOLD FOR = TEMPO` при открытом экране темпа |
 
 ## English
 
@@ -34,5 +34,5 @@
 | `dialup-arena-expand` | An effect requests ordinary `ctx[3]` and receives an expanded arena | One-time table patch without L2 table, original `CALLP` restore |
 | `dialup-arena-clear-final-cache` | Clears the slot arena when an effect is installed | Patch at `0xC00D7B40`, arena clearing and L1D/L2/L1P flush |
 | `dialup-ui-data-mirror` | Fonts, glyphs, icons and category strings in the uncached mirror | Data and 17 `MVKH` writes, no trampoline |
-| `dialup-tapchain` | Footswitch: Play -> Tap Tempo -> Tuner, single press exits Tuner | Patch at `0xC00ACFC0`, overrides `HOLD FOR` before the stock handler |
+| `dialup-tapchain` | Footswitch: Play -> Tap Tempo -> Tuner, single press exits Tuner | Patches at `0xC00ACFC0`, `0xC00ACAB8`, `0xC00AC920`; forces `HOLD FOR = TEMPO` while the tempo screen is open |
 

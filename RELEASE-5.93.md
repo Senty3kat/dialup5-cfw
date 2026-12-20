@@ -14,14 +14,14 @@
 - SPI0 flash: 45,6 МГц.
 - SPI1 ADC экспрессии: 38 МГц. Подтверждено на железе; ADC081S021 имеет гарантию только до 4 МГц, поэтому это осознанный риск на конкретном экземпляре.
 - Опрос экспрессии: 62,5 Гц; применение параметра: 1 из 8 тиков, около 7,8 Гц, только при изменении байта педали.
-- Хуки: `cat6`, `smart-ui`, `expr`, `zdl60`, `fastanim`, `arena-expand`, `arena-clear-final-cache`, `ui-data-mirror`, `tapchain`. L2-таблица из `arena-expand` удалена. Обновление 2026-12-16: добавлен `arena-clear-final-cache` для устранения грязной арены. Обновление 2026-12-20: добавлен `tapchain`; долгое нажатие футсвича открывает Tap Tempo, повторное долгое нажатие открывает Tuner, одиночное нажатие возвращает в Play.
+- Хуки: `cat6`, `smart-ui`, `expr`, `zdl60`, `fastanim`, `arena-expand`, `arena-clear-final-cache`, `ui-data-mirror`, `tapchain`. L2-таблица из `arena-expand` удалена. Обновление 2026-12-16: добавлен `arena-clear-final-cache` для устранения грязной арены. Обновление 2026-12-20: добавлен `tapchain`; долгое нажатие футсвича открывает Tap Tempo, повторное долгое нажатие открывает Tuner, одиночное нажатие возвращает в Play. Исправление 2026-12-20: на MS-70CDR короткие нажатия в экране Tap Tempo теперь считаются тапами; `HOLD FOR` принудительно равняется `TEMPO` в точках press/release.
 - Сравнение со стоком по ёмкости и ресурсу эффектов: [DU5_593_RESOURCE_COMPARE.md](docs/DU5_593_RESOURCE_COMPARE.md). Числа нагрузки получены в эмуляторе, пороги срыва звука и работоспособность эффектов проверены на железе.
 
 ### Файлы
 
 - `firmware/dialup5-cfw.exe` — установщик.
 - `firmware/DialUp-CFW-5.93-oc456-ms70cdr-2.10.exe` — тот же установщик с именем по версии.
-- SHA256: `E74482B10BC92BEF92F991E2C4E9453073CDC384FA1E244498651575AE7A2305`.
+- SHA256: `A073403ED0174781685042F2EBF4A0F4F0DFE98D93DD9592E82F0A46A18102F9`.
 
 ### Проверка
 
@@ -43,14 +43,14 @@ Version shown on the pedal: `DU5.93`. Supported devices: Zoom MS-50G, MS-60B and
 - SPI0 flash: 45.6 MHz.
 - SPI1 expression ADC: 38 MHz, confirmed on hardware. ADC081S021 is only rated up to 4 MHz, so this is a deliberate risk accepted for this particular pedal.
 - Expression polling: 62.5 Hz; parameter application: 1 of 8 ticks, about 7.8 Hz, only when the pedal byte changes.
-- Hooks: `cat6`, `smart-ui`, `expr`, `zdl60`, `fastanim`, `arena-expand`, `arena-clear-final-cache`, `ui-data-mirror`, `tapchain`. The L2 table was removed from `arena-expand`. Update 2026-12-16: `arena-clear-final-cache` was added to clear stale arena data. Update 2026-12-20: `tapchain` was added; a long footswitch press opens Tap Tempo, a second long press opens Tuner, and a single press returns to Play.
+- Hooks: `cat6`, `smart-ui`, `expr`, `zdl60`, `fastanim`, `arena-expand`, `arena-clear-final-cache`, `ui-data-mirror`, `tapchain`. The L2 table was removed from `arena-expand`. Update 2026-12-16: `arena-clear-final-cache` was added to clear stale arena data. Update 2026-12-20: `tapchain` was added; a long footswitch press opens Tap Tempo, a second long press opens Tuner, and a single press returns to Play. Fix 2026-12-20: on MS-70CDR short presses in the Tap Tempo screen are now counted as taps; `HOLD FOR` is forced to `TEMPO` at the press/release sites.
 - Resource and effect-capacity comparison against stock: [DU5_593_RESOURCE_COMPARE.md](docs/DU5_593_RESOURCE_COMPARE.md). Performance numbers come from the emulator; audible thresholds and effect compatibility were cross-checked on hardware.
 
 ### Files
 
 - `firmware/dialup5-cfw.exe` — installer.
 - `firmware/DialUp-CFW-5.93-oc456-ms70cdr-2.10.exe` — the same installer with a versioned name.
-- SHA256: `E74482B10BC92BEF92F991E2C4E9453073CDC384FA1E244498651575AE7A2305`.
+- SHA256: `A073403ED0174781685042F2EBF4A0F4F0DFE98D93DD9592E82F0A46A18102F9`.
 
 ### Verification
 

@@ -8,7 +8,7 @@
 | `DialUp-CFW-5.93-oc456-ms70cdr-2.10.exe` | Тот же установщик с именем по версии |
 | `bin/` | Четыре изменённых BIN-образа |
 
-SHA256: `E74482B10BC92BEF92F991E2C4E9453073CDC384FA1E244498651575AE7A2305`.
+SHA256: `A073403ED0174781685042F2EBF4A0F4F0DFE98D93DD9592E82F0A46A18102F9`.
 
 Сборка включает `cat6 + smart-ui + expr + zdl60 + fastanim + arena-expand + arena-clear-final-cache + ui-data-mirror + tapchain`, финальные SDRAM-тайминги, зеркало кода и данных C10, разгон `456/152` и частоты SPI: LCD 45,6 МГц с `h0001`, флеш 45,6 МГц, ADC 38 МГц. `arena-expand` использует одноразовый патч без L2-таблицы и возврат исходного `CALLP`; `arena-clear-final-cache` очищает арену при установке эффекта; `tapchain` включает цепочку футсвича Play → Tap Tempo → Tuner.
 
@@ -22,6 +22,6 @@ Version `5.93`. This is the reference `DU5-mirror-edma` build: the same hooks as
 | `DialUp-CFW-5.93-oc456-ms70cdr-2.10.exe` | Same installer, named by version |
 | `bin/` | Four modified BIN images |
 
-SHA256: `E74482B10BC92BEF92F991E2C4E9453073CDC384FA1E244498651575AE7A2305`.
+SHA256: `A073403ED0174781685042F2EBF4A0F4F0DFE98D93DD9592E82F0A46A18102F9`.
 
 The build includes `cat6 + smart-ui + expr + zdl60 + fastanim + arena-expand + arena-clear-final-cache + ui-data-mirror + tapchain`, final SDRAM timings, C10 code/data mirror and `456/152` overclock. `arena-expand` uses a one-time patch with original `CALLP` restore; `arena-clear-final-cache` clears the arena when an effect is installed; `tapchain` enables the Play -> Tap Tempo -> Tuner footswitch chain.
