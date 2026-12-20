@@ -21,8 +21,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT))
 from paths import CL6X, UPDATER_70CDR as UPDATER, ZOOMMS  # noqa: E402
+from clean_installer_branding import clean as clean_installer_branding  # noqa: E402
 VER_FILE = HERE / "version.txt"
 if not VER_FILE.exists():
     VER_FILE.write_text("4.11\n")
@@ -357,6 +359,7 @@ def full_variant(src=OUT, dst=OUT_FULL):
         if s.addr == 0xF0000 and s.kind == flash.SKIP:
             struct.pack_into("<I", exe, s.offset, stock[s.offset])
     dst.write_bytes(bytes(exe))
+    clean_installer_branding(dst)
     print(f"{dst.name}: " + "; ".join(s.describe() for s in flash.find_script(bytes(exe))))
 
 
@@ -618,6 +621,7 @@ builds: [{MODEL}]
     ais = ais.replace(old, new)
     exe[p.offset:p.offset + p.size] = ais
     OUT_OC.write_bytes(flash._unsign(bytes(exe)))
+    clean_installer_branding(OUT_OC)
     print(f"oc: {len(code)} B stub at 0x{OC_BASE:08X}, JumpClose 0x{entry:08X} -> 0x{OC_BASE:08X}; "
           f"core {mhz} MHz, SDRAM {sdram:.1f} MHz, SDRCR {sdrcr}")
 

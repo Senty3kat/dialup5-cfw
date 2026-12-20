@@ -6,7 +6,7 @@
 
 Актуальная сборка включает `cat6 + smart-ui + expr + zdl60 + fastanim + arena-expand + arena-clear-final-cache + ui-data-mirror + tapchain`, финальные SDRAM-тайминги, зеркало кода и данных C10, разгон `456/152`, SPI LCD 45,6 МГц с `h0001`, SPI флеш 45,6 МГц и SPI1 ADC 38 МГц. `arena-expand` работает без L2-таблицы. Проверка в эмуляторе пройдена: `halted=0`, `underruns=0`, `overruns=0`, EDMA errors=0, патч `C00D7B40: 1037D812`. Работоспособность на железе подтверждена пользователем, включая `arena-clear-final-cache`.
 
-SHA256 актуального установщика: `A073403ED0174781685042F2EBF4A0F4F0DFE98D93DD9592E82F0A46A18102F9`.
+SHA256 актуального установщика: `FE273DD428A6D0068BB91C1CAE007848697D2992785BC30A2073009BCA917C15`.
 
 Создан релиз `v5.93` с тегом; актуальный установщик лежит в `firmware/dialup5-cfw.exe`.
 
@@ -18,6 +18,6 @@ Overclocking gives about 35% more performance. Only the hooks listed in `HOOKS.m
 
 The current build includes `cat6 + smart-ui + expr + zdl60 + fastanim + arena-expand + arena-clear-final-cache + ui-data-mirror + tapchain`, final SDRAM timings, C10 code/data mirror, `456/152` overclock, 45.6 MHz LCD SPI with `h0001`, 45.6 MHz flash SPI and 38 MHz ADC SPI1. `arena-expand` runs without the L2 table. Emulator verification passed: `halted=0`, `underruns=0`, `overruns=0`, EDMA errors=0, patch `C00D7B40: 1037D812`. Hardware operation was confirmed by the user, including `arena-clear-final-cache`.
 
-Current installer SHA256: `A073403ED0174781685042F2EBF4A0F4F0DFE98D93DD9592E82F0A46A18102F9`.
+Current installer SHA256: `FE273DD428A6D0068BB91C1CAE007848697D2992785BC30A2073009BCA917C15`.
 
 The `v5.93` release and tag were created; the current installer is in `firmware/dialup5-cfw.exe`.

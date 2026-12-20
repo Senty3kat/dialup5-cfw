@@ -36,7 +36,7 @@
 | `firmware/dialup5-cfw.exe` | установщик — [скачать](https://github.com/Senty3kat/dialup5-cfw/raw/master/firmware/dialup5-cfw.exe) |
 | `firmware/bin/` | четыре изменённых BIN-образа |
 
-SHA256 установщика: `A073403ED0174781685042F2EBF4A0F4F0DFE98D93DD9592E82F0A46A18102F9`.
+SHA256 установщика: `FE273DD428A6D0068BB91C1CAE007848697D2992785BC30A2073009BCA917C15`.
 
 Готовый установщик 5.93 лежит в `firmware/` и доступен по прямой ссылке выше. Создан отдельный релиз `v5.93`; состав и проверки описаны в [RELEASE-5.93.md](RELEASE-5.93.md).
 
@@ -101,7 +101,7 @@ Resource and effect-capacity comparison against stock: [DU5_593_RESOURCE_COMPARE
 | `firmware/dialup5-cfw.exe` | installer — [download](https://github.com/Senty3kat/dialup5-cfw/raw/master/firmware/dialup5-cfw.exe) |
 | `firmware/bin/` | four modified BIN images |
 
-Installer SHA256: `A073403ED0174781685042F2EBF4A0F4F0DFE98D93DD9592E82F0A46A18102F9`.
+Installer SHA256: `FE273DD428A6D0068BB91C1CAE007848697D2992785BC30A2073009BCA917C15`.
 
 The 5.93 installer is in `firmware/` and available through the direct link above. The separate `v5.93` release was created; details are in [RELEASE-5.93.md](RELEASE-5.93.md).
 
